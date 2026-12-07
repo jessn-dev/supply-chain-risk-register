@@ -10,6 +10,19 @@
 
 > **Dual Live Links:** Explore the interactive Streamlit risk register & SLA expiration simulator at **[jessn-dev.github.io/supply-chain-risk-register](https://jessn-dev.github.io/supply-chain-risk-register/)**, or open the auto-generated Static HTML Governance Dashboard (5×5 Inherent vs. Residual Heatmaps, SLA Countdown, SBOM Tree & Audit Log) at **[jessn-dev.github.io/supply-chain-risk-register/report.html](https://jessn-dev.github.io/supply-chain-risk-register/report.html)**.
 
+![Supply Chain Risk Pipeline & Live Risk Register — Interactive Demo](docs/dashboard_demo.gif)
+
+| CI/CD Policy Gates & 5×5 Inherent vs. Residual Risk Heatmaps | Executive Escalation Queue (Overdue SLAs, Expired Waivers & KEVs) |
+| :---: | :---: |
+| ![5x5 Inherent vs Residual Risk Heatmaps](docs/supply_chain_5x5_heatmaps.png) | ![Executive Escalation Queue](docs/supply_chain_escalations.png) |
+
+<details>
+<summary><strong>📋 View Live Risk Register & SLA Countdown Table Screenshot</strong></summary>
+
+![Live Risk Register Table](docs/supply_chain_register_table.png)
+
+</details>
+
 ### The GitOps Continuous Risk Loop
 
 ```mermaid
