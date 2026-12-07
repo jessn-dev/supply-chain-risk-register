@@ -1,0 +1,43 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2014-004
+finding_key: "historical::openssl::CVE-2014-0160"
+title: CVE-2014-0160 — OpenSSL Heartbleed TLS Memory Disclosure
+category: Supply Chain Vulnerability
+repository: legacy-vpn-appliance
+cve_id: CVE-2014-0160
+affected_component: openssl@1.0.1f
+ecosystem: Debian/Linux
+fixed_version: 1.0.1g+
+cvss_score: 7.5
+epss_probability: 0.941
+cisa_kev: true
+openssf_score: 7.8
+inherent_risk_score: 85.0
+residual_risk_score: 0.0
+inherent_likelihood: 5
+inherent_impact: 4
+residual_likelihood: 1
+residual_impact: 1
+risk_tier: Critical
+status: Mitigated
+risk_owner: netsec-infra
+detected_date: 2024-08-12
+sla_due_date: 2024-08-19
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - Decommissioned legacy appliance image
+  - Rotated all TLS private keys and session tickets
+business_justification: null
+approved_by: "@netsec-lead"
+pr_reference: "PR #88"
+expiration_date: null
+audit_log:
+  - date: 2024-08-12
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: Legacy OpenSSL 1.0.1f discovered in archived DR appliance image.
+  - date: 2024-08-16
+    actor: "@netsec-lead"
+    action: AUTO_MITIGATED
+    note: Image decommissioned and TLS keys rotated.

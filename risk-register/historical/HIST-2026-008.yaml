@@ -1,0 +1,41 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2026-008
+finding_key: "historical::django-legacy::CVE-2023-36053"
+title: CVE-2023-36053 — Django EmailValidator ReDoS (OVERDUE SLA)
+category: Supply Chain Vulnerability
+repository: legacy-python-api
+cve_id: CVE-2023-36053
+affected_component: Django@3.2.18
+ecosystem: PyPI
+fixed_version: 3.2.20
+cvss_score: 7.5
+epss_probability: 0.145
+cisa_kev: false
+openssf_score: 7.6
+inherent_risk_score: 34.4
+residual_risk_score: 34.4
+inherent_likelihood: 3
+inherent_impact: 4
+residual_likelihood: 3
+residual_impact: 4
+risk_tier: High
+status: Open
+risk_owner: python-backend-team
+detected_date: 2026-10-15
+sla_due_date: 2026-11-14
+last_scanned_date: 2026-12-06
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-10-15
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: Detected Django 3.2.18 (EOL branch) in legacy-python-api.
+  - date: 2026-11-15
+    actor: ci-risk-pipeline
+    action: SLA_ESCALATION
+    note: 30-day High SLA overdue since 2026-11-14.

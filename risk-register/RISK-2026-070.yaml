@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-070
+finding_key: "legacy-python-api::Pillow::CVE-2026-96638"
+title: CVE-2026-96638 in Pillow@9.4.0
+category: Supply Chain Vulnerability
+repository: legacy-python-api
+cve_id: CVE-2026-96638
+affected_component: Pillow@9.4.0
+ecosystem: PyPI
+fixed_version: 13.0.0
+cvss_score: 7.5
+epss_probability: 0.0036
+cisa_kev: false
+openssf_score: 6.9
+inherent_risk_score: 30.4
+residual_risk_score: 30.4
+inherent_likelihood: 1
+inherent_impact: 4
+residual_likelihood: 1
+residual_impact: 4
+risk_tier: Low
+status: Open
+risk_owner: legacy-python-api-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-03-07
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 7.5, EPSS 0.4%, KEV=False)."

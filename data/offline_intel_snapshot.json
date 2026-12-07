@@ -1,6 +1,52 @@
 {
-  "captured_at": "2026-12-07T06:00:32Z",
+  "captured_at": "2026-12-07T06:17:53Z",
   "osv_vulns": {
+    "body-parser@1.19.0": [
+      {
+        "advisory_id": "GHSA-27r3-jxmh-p828",
+        "cve_id": "CVE-2026-111181",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "body-parser vulnerable to Denial of Service via trailing bytes after a compressed request body",
+        "fixed_version": "2.4.0"
+      },
+      {
+        "advisory_id": "GHSA-qwcr-r2fm-qrc7",
+        "cve_id": "CVE-2024-45590",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "body-parser vulnerable to denial of service when url encoding is enabled",
+        "fixed_version": "1.20.3"
+      },
+      {
+        "advisory_id": "GHSA-v422-hmwv-36x6",
+        "cve_id": "CVE-2026-12590",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "body-parser vulnerable to denial of service when invalid limit value silently disables size enforcement",
+        "fixed_version": "1.20.6"
+      }
+    ],
+    "compression@1.7.4": [
+      {
+        "advisory_id": "GHSA-vc2v-76pw-4v95",
+        "cve_id": "CVE-2026-87776",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "compression vulnerable to Denial of Service via memory leak on premature response close",
+        "fixed_version": "1.8.2"
+      }
+    ],
+    "dottie@2.0.2": [
+      {
+        "advisory_id": "GHSA-4gxf-g5gf-22h4",
+        "cve_id": "CVE-2023-26132",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "dottie vulnerable to Prototype Pollution",
+        "fixed_version": "2.0.4"
+      }
+    ],
     "express@4.17.1": [
       {
         "advisory_id": "GHSA-qw6h-vgh9-j6wx",
@@ -17,6 +63,504 @@
         "severity": "Medium",
         "summary": "Express.js Open Redirect in malformed URLs",
         "fixed_version": "4.19.2"
+      }
+    ],
+    "express-jwt@0.1.3": [
+      {
+        "advisory_id": "GHSA-6g6m-m6h5-w9gf",
+        "cve_id": "CVE-2020-15084",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Authorization bypass in express-jwt",
+        "fixed_version": "6.0.0"
+      }
+    ],
+    "file-type@16.1.0": [
+      {
+        "advisory_id": "GHSA-5v7r-6r5c-r473",
+        "cve_id": "CVE-2026-31808",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "file-type affected by infinite loop in ASF parser on malformed input with zero-size sub-header",
+        "fixed_version": "21.3.1"
+      },
+      {
+        "advisory_id": "GHSA-mhxj-85r3-2x55",
+        "cve_id": "CVE-2022-36313",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "file-type vulnerable to Infinite Loop via malformed MKV file",
+        "fixed_version": "16.5.4"
+      }
+    ],
+    "glob@7.1.6": [
+      {
+        "advisory_id": "GHSA-c6wh-w8c3-cv3g",
+        "cve_id": "CVE-2026-144291",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Glob: Absolute `ignore` pattern silently bypassed when `root`/`cwd` path contains braces",
+        "fixed_version": "14.0.6"
+      }
+    ],
+    "grunt@1.2.1": [
+      {
+        "advisory_id": "GHSA-j383-35pm-c5h4",
+        "cve_id": "CVE-2022-0436",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Path Traversal in Grunt",
+        "fixed_version": "1.5.2"
+      },
+      {
+        "advisory_id": "GHSA-m5pj-vjjf-4m3h",
+        "cve_id": "CVE-2020-7729",
+        "cvss_score": 8.8,
+        "severity": "High",
+        "summary": "Arbitrary Code Execution in grunt",
+        "fixed_version": "1.3.0"
+      },
+      {
+        "advisory_id": "GHSA-rm36-94g8-835r",
+        "cve_id": "CVE-2022-1537",
+        "cvss_score": 6.5,
+        "severity": "High",
+        "summary": "Race Condition in Grunt",
+        "fixed_version": "1.5.3"
+      }
+    ],
+    "hbs@4.0.4": [
+      {
+        "advisory_id": "GHSA-7f5c-rpf4-86p8",
+        "cve_id": "CVE-2021-32822",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "hbs: Insertion of Sensitive Information into Externally-Accessible File or Directory and Exposure of Sensitive Information to an Unauthorized Actor",
+        "fixed_version": null
+      }
+    ],
+    "js-yaml@3.14.0": [
+      {
+        "advisory_id": "GHSA-2883-xcg3-v3hh",
+        "cve_id": "CVE-2026-84375",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "js-yaml: maxTotalMergeKeys does not limit CPU use for empty merge sources",
+        "fixed_version": "4.3.2"
+      },
+      {
+        "advisory_id": "GHSA-52cp-r559-cp3m",
+        "cve_id": "CVE-2026-59869",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "js-yaml: YAML merge-key chains can force quadratic CPU consumption",
+        "fixed_version": "3.15.0"
+      },
+      {
+        "advisory_id": "GHSA-5p4m-2wfm-xmqj",
+        "cve_id": "GHSA-5p4m-2wfm-xmqj",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "JS-YAML: Quadratic CPU consumption in !!omap resolution (3.x and 4.x) \u2014 CVE-2026-59870 fix not backported",
+        "fixed_version": "4.3.1"
+      },
+      {
+        "advisory_id": "GHSA-h67p-54hq-rp68",
+        "cve_id": "CVE-2026-53550",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "JS-YAML: Quadratic-complexity DoS in merge key handling via repeated aliases",
+        "fixed_version": "4.2.0"
+      }
+    ],
+    "jsonwebtoken@0.4.0": [
+      {
+        "advisory_id": "GHSA-8cf7-32gw-wr33",
+        "cve_id": "CVE-2022-23539",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jsonwebtoken unrestricted key type could lead to legacy keys usage ",
+        "fixed_version": "9.0.0"
+      },
+      {
+        "advisory_id": "GHSA-c7hr-j4mj-j2w6",
+        "cve_id": "CVE-2015-9235",
+        "cvss_score": 9.5,
+        "severity": "Critical",
+        "summary": "Verification Bypass in jsonwebtoken",
+        "fixed_version": "4.2.2"
+      },
+      {
+        "advisory_id": "GHSA-hjrf-2m68-5959",
+        "cve_id": "CVE-2022-23541",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jsonwebtoken's insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC",
+        "fixed_version": "9.0.0"
+      },
+      {
+        "advisory_id": "GHSA-qwph-4952-7xr6",
+        "cve_id": "CVE-2022-23540",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()",
+        "fixed_version": "9.0.0"
+      }
+    ],
+    "org.apache.logging.log4j:log4j-core@2.14.1": [
+      {
+        "advisory_id": "GHSA-3pxv-7cmr-fjr4",
+        "cve_id": "CVE-2026-34480",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters",
+        "fixed_version": "2.25.4"
+      },
+      {
+        "advisory_id": "GHSA-6hg6-v5c8-fphq",
+        "cve_id": "CVE-2026-34477",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration",
+        "fixed_version": "2.25.4"
+      },
+      {
+        "advisory_id": "GHSA-7rjr-3q55-vv33",
+        "cve_id": "CVE-2021-45046",
+        "cvss_score": 9.8,
+        "severity": "Critical",
+        "summary": "Incomplete fix for Apache Log4j vulnerability",
+        "fixed_version": "2.16.0"
+      },
+      {
+        "advisory_id": "GHSA-8489-44mv-ggj8",
+        "cve_id": "CVE-2021-44832",
+        "cvss_score": 8.8,
+        "severity": "High",
+        "summary": "Improper Input Validation and Injection in Apache Log4j2",
+        "fixed_version": "2.3.2"
+      }
+    ],
+    "org.jsoup:jsoup@1.16.1": [
+      {
+        "advisory_id": "GHSA-65r4-943x-97jj",
+        "cve_id": "CVE-2026-75140",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jsoup XmlTreeBuilder vulnerable to memory exhaustion through deeply nested namespace declarations",
+        "fixed_version": "1.23.2"
+      },
+      {
+        "advisory_id": "GHSA-pmhh-3w7g-xqp8",
+        "cve_id": "CVE-2026-71497",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jsoup: Cleaner may expose markup with custom raw-text elements",
+        "fixed_version": "1.23.1"
+      }
+    ],
+    "com.thoughtworks.xstream:xstream@1.4.5": [
+      {
+        "advisory_id": "GHSA-2p3x-qw9c-25hh",
+        "cve_id": "CVE-2021-21341",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "XStream can cause a Denial of Service.",
+        "fixed_version": "1.4.16"
+      },
+      {
+        "advisory_id": "GHSA-2q8x-2p7f-574v",
+        "cve_id": "CVE-2021-39153",
+        "cvss_score": 8.8,
+        "severity": "High",
+        "summary": "XStream is vulnerable to an Arbitrary Code Execution attack",
+        "fixed_version": "1.4.18"
+      },
+      {
+        "advisory_id": "GHSA-3ccq-5vw3-2p6x",
+        "cve_id": "CVE-2021-39149",
+        "cvss_score": 8.8,
+        "severity": "High",
+        "summary": "XStream is vulnerable to an Arbitrary Code Execution attack",
+        "fixed_version": "1.4.18"
+      },
+      {
+        "advisory_id": "GHSA-43gc-mjxg-gvrq",
+        "cve_id": "CVE-2021-21350",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "XStream is vulnerable to an Arbitrary Code Execution attack",
+        "fixed_version": "1.4.16"
+      }
+    ],
+    "com.google.guava:guava@32.1.3-jre": [
+      {
+        "advisory_id": "GHSA-xxph-c9ww-hj94",
+        "cve_id": "CVE-2026-102554",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Google Guava: CompactHashMap/CompactHashSet/MapMakerInternalMap deserialization triggers uncontrolled memory allocation",
+        "fixed_version": "33.7.2-android"
+      }
+    ],
+    "org.bitbucket.b_c:jose4j@0.9.3": [
+      {
+        "advisory_id": "GHSA-3677-xxcr-wjqv",
+        "cve_id": "CVE-2024-29371",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jose4j is vulnerable to DoS via compressed JWE content",
+        "fixed_version": "0.9.6"
+      },
+      {
+        "advisory_id": "GHSA-6qvw-249j-h44c",
+        "cve_id": "CVE-2023-51775",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "jose4j denial of service via specifically crafted JWE",
+        "fixed_version": "0.9.4"
+      }
+    ],
+    "io.github.bonigarcia:webdrivermanager@5.3.3": [
+      {
+        "advisory_id": "GHSA-pwm3-776c-8q7q",
+        "cve_id": "CVE-2025-4641",
+        "cvss_score": 7.5,
+        "severity": "Critical",
+        "summary": "BoniGarcia WebDriverManager Affected By Improper Restriction of XML External Entity Reference",
+        "fixed_version": "6.1.0"
+      }
+    ],
+    "org.apache.commons:commons-compress@1.25.0": [
+      {
+        "advisory_id": "GHSA-4265-ccf5-phj5",
+        "cve_id": "CVE-2024-26308",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Apache Commons Compress: OutOfMemoryError unpacking broken Pack200 file",
+        "fixed_version": "1.26.0"
+      },
+      {
+        "advisory_id": "GHSA-4g9r-vxhx-9pgx",
+        "cve_id": "CVE-2024-25710",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Apache Commons Compress: Denial of service caused by an infinite loop for a corrupted DUMP file",
+        "fixed_version": "1.26.0"
+      }
+    ],
+    "org.jruby:jruby@9.4.3.0": [
+      {
+        "advisory_id": "GHSA-72qj-48g4-5xgx",
+        "cve_id": "CVE-2025-46551",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "JRuby-OpenSSL has hostname verification disabled by default",
+        "fixed_version": "10.0.0.1"
+      }
+    ],
+    "requests@2.28.1": [
+      {
+        "advisory_id": "GHSA-9hjg-9r4m-mvj7",
+        "cve_id": "CVE-2024-47081",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+        "fixed_version": "2.32.4"
+      },
+      {
+        "advisory_id": "GHSA-9wx4-h78v-vm56",
+        "cve_id": "CVE-2024-35195",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Requests `Session` object does not verify requests after making first request with verify=False",
+        "fixed_version": "2.32.0"
+      },
+      {
+        "advisory_id": "GHSA-gc5v-m9x4-r6x2",
+        "cve_id": "CVE-2026-25645",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+        "fixed_version": "2.33.0"
+      },
+      {
+        "advisory_id": "GHSA-j8r2-6x86-q33q",
+        "cve_id": "CVE-2023-32681",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Unintended leak of Proxy-Authorization header in requests",
+        "fixed_version": "2.31.0"
+      }
+    ],
+    "urllib3@1.26.15": [
+      {
+        "advisory_id": "GHSA-2xpw-w6gg-jr37",
+        "cve_id": "CVE-2025-66471",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "urllib3 streaming API improperly handles highly compressed data",
+        "fixed_version": "2.6.0"
+      },
+      {
+        "advisory_id": "GHSA-34jh-p97f-mpxf",
+        "cve_id": "CVE-2024-37891",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+        "fixed_version": "1.26.19"
+      },
+      {
+        "advisory_id": "GHSA-38jv-5279-wg99",
+        "cve_id": "CVE-2026-21441",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+        "fixed_version": "2.6.3"
+      },
+      {
+        "advisory_id": "GHSA-8988-9cw3-xx77",
+        "cve_id": "CVE-2026-97687",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "urllib3: HTTPS proxy TLS configuration may be ignored or overridden",
+        "fixed_version": "2.8.0"
+      }
+    ],
+    "Django@3.2.18": [
+      {
+        "advisory_id": "GHSA-3h9f-r86x-qvjx",
+        "cve_id": "CVE-2026-48588",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Django: cache middleware may expose private responses when unrelated request cookies are present",
+        "fixed_version": "5.2.16"
+      },
+      {
+        "advisory_id": "GHSA-6w2r-r2m5-xq5w",
+        "cve_id": "CVE-2025-57833",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Django is subject to SQL injection through its column aliases",
+        "fixed_version": "4.2.24"
+      },
+      {
+        "advisory_id": "GHSA-7h4p-27mh-hmrw",
+        "cve_id": "CVE-2023-41164",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Django Denial of service vulnerability in django.utils.encoding.uri_to_iri",
+        "fixed_version": "3.2.21"
+      },
+      {
+        "advisory_id": "GHSA-7xr5-9hcq-chf9",
+        "cve_id": "CVE-2025-48432",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Django Improper Output Neutralization for Logs vulnerability",
+        "fixed_version": "5.2.2"
+      }
+    ],
+    "Pillow@9.4.0": [
+      {
+        "advisory_id": "GHSA-22hg-r758-rrw9",
+        "cve_id": "CVE-2026-112390",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Pillow: Infinite loop in MIC n_frames when the embedded TIFF",
+        "fixed_version": "13.0.0"
+      },
+      {
+        "advisory_id": "GHSA-24rc-8hj2-v98c",
+        "cve_id": "CVE-2026-96638",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / absolute mode",
+        "fixed_version": "13.0.0"
+      },
+      {
+        "advisory_id": "GHSA-254f-3936-288h",
+        "cve_id": "CVE-2026-112391",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tree()",
+        "fixed_version": "13.0.0"
+      },
+      {
+        "advisory_id": "GHSA-27h8-gf7j-v5hc",
+        "cve_id": "CVE-2026-112392",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images",
+        "fixed_version": "13.0.0"
+      }
+    ],
+    "cryptography@39.0.1": [
+      {
+        "advisory_id": "GHSA-3ww4-gg4f-jr7f",
+        "cve_id": "CVE-2023-50782",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Python Cryptography package vulnerable to Bleichenbacher timing oracle attack",
+        "fixed_version": "42.0.0"
+      },
+      {
+        "advisory_id": "GHSA-537c-gmf6-5ccf",
+        "cve_id": "GHSA-537c-gmf6-5ccf",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "Vulnerable OpenSSL included in cryptography wheels",
+        "fixed_version": "48.0.1"
+      },
+      {
+        "advisory_id": "GHSA-5cpq-8wj7-hf2v",
+        "cve_id": "GHSA-5cpq-8wj7-hf2v",
+        "cvss_score": 3.1,
+        "severity": "Low",
+        "summary": "Vulnerable OpenSSL included in cryptography wheels",
+        "fixed_version": "41.0.0"
+      },
+      {
+        "advisory_id": "GHSA-6vqw-3v5j-54x4",
+        "cve_id": "CVE-2024-26130",
+        "cvss_score": 7.5,
+        "severity": "High",
+        "summary": "cryptography NULL pointer dereference with pkcs12.serialize_key_and_certificates when called with a non-matching certificate and private key and an hmac_hash override",
+        "fixed_version": "42.0.4"
+      }
+    ],
+    "Jinja2@3.1.2": [
+      {
+        "advisory_id": "GHSA-cpwx-vrp4-4pq7",
+        "cve_id": "CVE-2025-27516",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Jinja2 vulnerable to sandbox breakout through attr filter selecting format method",
+        "fixed_version": "3.1.6"
+      },
+      {
+        "advisory_id": "GHSA-gmj6-6f8f-6699",
+        "cve_id": "CVE-2024-56201",
+        "cvss_score": 8.8,
+        "severity": "High",
+        "summary": "Jinja has a sandbox breakout through malicious filenames",
+        "fixed_version": "3.1.5"
+      },
+      {
+        "advisory_id": "GHSA-h5c8-rqwp-cp95",
+        "cve_id": "CVE-2024-22195",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+        "fixed_version": "3.1.3"
+      },
+      {
+        "advisory_id": "GHSA-h75v-3vvj-5mfj",
+        "cve_id": "CVE-2024-34064",
+        "cvss_score": 6.5,
+        "severity": "Medium",
+        "summary": "Jinja vulnerable to HTML attribute injection when passing user input as keys to xmlattr filter",
+        "fixed_version": "3.1.4"
       }
     ],
     "lodash@4.17.15": [
@@ -190,108 +734,236 @@
         "summary": "Unsafe fall-through in getWhereConditions",
         "fixed_version": "6.28.1"
       }
-    ],
-    "org.apache.logging.log4j:log4j-core@2.14.1": [
-      {
-        "advisory_id": "GHSA-3pxv-7cmr-fjr4",
-        "cve_id": "CVE-2026-34480",
-        "cvss_score": 6.5,
-        "severity": "Medium",
-        "summary": "Apache Log4j Core: Silent log event loss in XmlLayout due to unescaped XML 1.0 forbidden characters",
-        "fixed_version": "2.25.4"
-      },
-      {
-        "advisory_id": "GHSA-6hg6-v5c8-fphq",
-        "cve_id": "CVE-2026-34477",
-        "cvss_score": 7.5,
-        "severity": "High",
-        "summary": "Apache Log4j Core: `verifyHostName` attribute silently ignored in TLS configuration",
-        "fixed_version": "2.25.4"
-      },
-      {
-        "advisory_id": "GHSA-7rjr-3q55-vv33",
-        "cve_id": "CVE-2021-45046",
-        "cvss_score": 9.8,
-        "severity": "Critical",
-        "summary": "Incomplete fix for Apache Log4j vulnerability",
-        "fixed_version": "2.16.0"
-      },
-      {
-        "advisory_id": "GHSA-8489-44mv-ggj8",
-        "cve_id": "CVE-2021-44832",
-        "cvss_score": 8.8,
-        "severity": "High",
-        "summary": "Improper Input Validation and Injection in Apache Log4j2",
-        "fixed_version": "2.3.2"
-      }
-    ],
-    "org.springframework:spring-beans@5.3.17": [
-      {
-        "advisory_id": "GHSA-36p3-wjmg-h94x",
-        "cve_id": "CVE-2022-22965",
-        "cvss_score": 9.8,
-        "severity": "Critical",
-        "summary": "Remote Code Execution in Spring Framework",
-        "fixed_version": "5.2.20.RELEASE"
-      },
-      {
-        "advisory_id": "GHSA-hh26-6xwr-ggv7",
-        "cve_id": "CVE-2022-22970",
-        "cvss_score": 7.5,
-        "severity": "High",
-        "summary": "Denial of service in Spring Framework",
-        "fixed_version": "5.2.22.RELEASE"
-      }
-    ],
-    "org.apache.commons:commons-text@1.9": [
-      {
-        "advisory_id": "GHSA-599f-7c49-w659",
-        "cve_id": "CVE-2022-42889",
-        "cvss_score": 9.8,
-        "severity": "Critical",
-        "summary": "Arbitrary code execution in Apache Commons Text",
-        "fixed_version": "1.10.0"
-      }
-    ],
-    "com.fasterxml.jackson.core:jackson-databind@2.12.6": [
-      {
-        "advisory_id": "GHSA-3wrr-7qpf-2prh",
-        "cve_id": "CVE-2026-50193",
-        "cvss_score": 7.5,
-        "severity": "High",
-        "summary": "jackson-databind: Deeply nested JsonNode throws StackOverflowError for toString()",
-        "fixed_version": "2.14.0"
-      },
-      {
-        "advisory_id": "GHSA-57j2-w4cx-62h2",
-        "cve_id": "CVE-2020-36518",
-        "cvss_score": 7.5,
-        "severity": "High",
-        "summary": "Deeply nested json in jackson-databind",
-        "fixed_version": "2.13.2.1"
-      },
-      {
-        "advisory_id": "GHSA-5gvw-p9qm-jgwh",
-        "cve_id": "CVE-2026-59889",
-        "cvss_score": 7.5,
-        "severity": "High",
-        "summary": "jackson-databind: @JsonView bypassed for @JsonUnwrapped container properties on deserialization",
-        "fixed_version": "2.21.5"
-      },
-      {
-        "advisory_id": "GHSA-5jmj-h7xm-6q6v",
-        "cve_id": "CVE-2026-54515",
-        "cvss_score": 6.5,
-        "severity": "Medium",
-        "summary": "jackson-databind has case-insensitive deserialization bypasses per-property @JsonIgnoreProperties",
-        "fixed_version": "3.1.4"
-      }
     ]
   },
   "epss": {
+    "CVE-2026-111181": {
+      "epss": 0.00552,
+      "percentile": 0.47596
+    },
+    "CVE-2026-102554": {
+      "epss": 0.00494,
+      "percentile": 0.43986
+    },
+    "CVE-2025-66471": {
+      "epss": 0.00731,
+      "percentile": 0.55708
+    },
+    "CVE-2025-62718": {
+      "epss": 0.01251,
+      "percentile": 0.70481
+    },
+    "CVE-2025-57833": {
+      "epss": 0.23679,
+      "percentile": 0.97874
+    },
+    "CVE-2025-48432": {
+      "epss": 0.00822,
+      "percentile": 0.58659
+    },
+    "CVE-2025-46551": {
+      "epss": 0.00207,
+      "percentile": 0.11312
+    },
+    "CVE-2025-4641": {
+      "epss": 0.00568,
+      "percentile": 0.48505
+    },
+    "CVE-2025-27516": {
+      "epss": 0.00507,
+      "percentile": 0.44847
+    },
+    "CVE-2024-56201": {
+      "epss": 0.00307,
+      "percentile": 0.25252
+    },
+    "CVE-2024-47081": {
+      "epss": 0.01022,
+      "percentile": 0.6468
+    },
+    "CVE-2024-45590": {
+      "epss": 0.00956,
+      "percentile": 0.6268
+    },
+    "CVE-2024-43796": {
+      "epss": 0.00486,
+      "percentile": 0.435
+    },
+    "CVE-2024-37891": {
+      "epss": 0.01141,
+      "percentile": 0.67791
+    },
+    "CVE-2024-35195": {
+      "epss": 0.0034,
+      "percentile": 0.29399
+    },
+    "CVE-2024-34064": {
+      "epss": 0.00979,
+      "percentile": 0.63411
+    },
+    "CVE-2024-29371": {
+      "epss": 0.00275,
+      "percentile": 0.21235
+    },
+    "CVE-2024-29041": {
+      "epss": 0.00786,
+      "percentile": 0.57526
+    },
+    "CVE-2024-26308": {
+      "epss": 0.00898,
+      "percentile": 0.60906
+    },
+    "CVE-2024-26130": {
+      "epss": 0.00831,
+      "percentile": 0.58917
+    },
+    "CVE-2024-25710": {
+      "epss": 0.00441,
+      "percentile": 0.40105
+    },
+    "CVE-2024-22195": {
+      "epss": 0.00892,
+      "percentile": 0.60725
+    },
+    "CVE-2023-51775": {
+      "epss": 0.00871,
+      "percentile": 0.60161
+    },
+    "CVE-2023-50782": {
+      "epss": 0.01118,
+      "percentile": 0.6728
+    },
+    "CVE-2023-41164": {
+      "epss": 0.01519,
+      "percentile": 0.755
+    },
+    "CVE-2023-32681": {
+      "epss": 0.02974,
+      "percentile": 0.87716
+    },
+    "CVE-2023-26132": {
+      "epss": 0.01053,
+      "percentile": 0.65514
+    },
+    "CVE-2023-22580": {
+      "epss": 0.00609,
+      "percentile": 0.50663
+    },
+    "CVE-2023-22579": {
+      "epss": 0.00846,
+      "percentile": 0.59393
+    },
+    "CVE-2023-22578": {
+      "epss": 0.00869,
+      "percentile": 0.60101
+    },
+    "CVE-2022-36313": {
+      "epss": 0.0041,
+      "percentile": 0.37292
+    },
+    "CVE-2022-25887": {
+      "epss": 0.01597,
+      "percentile": 0.76644
+    },
+    "CVE-2022-23541": {
+      "epss": 0.00826,
+      "percentile": 0.58794
+    },
+    "CVE-2022-23540": {
+      "epss": 0.00583,
+      "percentile": 0.49339
+    },
+    "CVE-2022-23539": {
+      "epss": 0.00535,
+      "percentile": 0.46627
+    },
+    "CVE-2022-1537": {
+      "epss": 0.00302,
+      "percentile": 0.24568
+    },
+    "CVE-2022-0436": {
+      "epss": 0.00589,
+      "percentile": 0.49601
+    },
+    "CVE-2021-45046": {
+      "epss": 0.99978,
+      "percentile": 0.99978
+    },
+    "CVE-2021-44832": {
+      "epss": 0.97906,
+      "percentile": 0.99907
+    },
+    "CVE-2021-39153": {
+      "epss": 0.04457,
+      "percentile": 0.9171
+    },
+    "CVE-2021-39149": {
+      "epss": 0.04735,
+      "percentile": 0.92119
+    },
+    "CVE-2021-32822": {
+      "epss": 0.00982,
+      "percentile": 0.63514
+    },
+    "CVE-2021-23337": {
+      "epss": 0.20608,
+      "percentile": 0.9759
+    },
+    "CVE-2021-21350": {
+      "epss": 0.15234,
+      "percentile": 0.96866
+    },
+    "CVE-2021-21341": {
+      "epss": 0.77801,
+      "percentile": 0.99577
+    },
+    "CVE-2020-8203": {
+      "epss": 0.05213,
+      "percentile": 0.92738
+    },
+    "CVE-2020-7729": {
+      "epss": 0.02304,
+      "percentile": 0.8393
+    },
+    "CVE-2020-28500": {
+      "epss": 0.07424,
+      "percentile": 0.94614
+    },
+    "CVE-2020-15084": {
+      "epss": 0.01077,
+      "percentile": 0.66188
+    },
+    "CVE-2015-9235": {
+      "epss": 0.08367,
+      "percentile": 0.95126
+    },
+    "CVE-2026-97687": {
+      "epss": 0.00245,
+      "percentile": 0.16678
+    },
+    "CVE-2026-96638": {
+      "epss": 0.00364,
+      "percentile": 0.32273
+    },
+    "CVE-2026-87776": {
+      "epss": 0.00477,
+      "percentile": 0.42858
+    },
+    "CVE-2026-84375": {
+      "epss": 0.00552,
+      "percentile": 0.47587
+    },
     "CVE-2026-84371": {
       "epss": 0.00186,
       "percentile": 0.08485
+    },
+    "CVE-2026-75140": {
+      "epss": 0.00525,
+      "percentile": 0.46012
+    },
+    "CVE-2026-71497": {
+      "epss": 0.0019,
+      "percentile": 0.09056
     },
     "CVE-2026-69240": {
       "epss": 0.00392,
@@ -301,17 +973,17 @@
       "epss": 0.00289,
       "percentile": 0.22989
     },
-    "CVE-2026-59889": {
-      "epss": 0.00346,
-      "percentile": 0.30106
+    "CVE-2026-59869": {
+      "epss": 0.00517,
+      "percentile": 0.45518
     },
-    "CVE-2026-54515": {
-      "epss": 0.00381,
-      "percentile": 0.34172
+    "CVE-2026-53550": {
+      "epss": 0.00386,
+      "percentile": 0.34794
     },
-    "CVE-2026-50193": {
-      "epss": 0.00459,
-      "percentile": 0.41468
+    "CVE-2026-48588": {
+      "epss": 0.00361,
+      "percentile": 0.31868
     },
     "CVE-2026-4800": {
       "epss": 0.03067,
@@ -333,100 +1005,64 @@
       "epss": 0.00614,
       "percentile": 0.50909
     },
+    "CVE-2026-31808": {
+      "epss": 0.00363,
+      "percentile": 0.32156
+    },
+    "CVE-2026-25645": {
+      "epss": 0.00306,
+      "percentile": 0.25124
+    },
     "CVE-2026-25639": {
       "epss": 0.02759,
       "percentile": 0.86753
+    },
+    "CVE-2026-21441": {
+      "epss": 0.02922,
+      "percentile": 0.87511
+    },
+    "CVE-2026-144291": {
+      "epss": 0.00904,
+      "percentile": 0.61078
+    },
+    "CVE-2026-12590": {
+      "epss": 0.00376,
+      "percentile": 0.33654
     },
     "CVE-2026-113661": {
       "epss": 0.00263,
       "percentile": 0.19221
     },
-    "CVE-2025-62718": {
-      "epss": 0.01251,
-      "percentile": 0.70481
+    "CVE-2026-112392": {
+      "epss": 0.0053,
+      "percentile": 0.46329
     },
-    "CVE-2024-43796": {
-      "epss": 0.00486,
-      "percentile": 0.435
+    "CVE-2026-112391": {
+      "epss": 0.00581,
+      "percentile": 0.49213
     },
-    "CVE-2024-29041": {
-      "epss": 0.00786,
-      "percentile": 0.57526
-    },
-    "CVE-2023-22580": {
-      "epss": 0.00609,
-      "percentile": 0.50663
-    },
-    "CVE-2023-22579": {
-      "epss": 0.00846,
-      "percentile": 0.59393
-    },
-    "CVE-2023-22578": {
-      "epss": 0.00869,
-      "percentile": 0.60101
-    },
-    "CVE-2022-42889": {
-      "epss": 0.99931,
-      "percentile": 0.9997
-    },
-    "CVE-2022-25887": {
-      "epss": 0.01597,
-      "percentile": 0.76644
-    },
-    "CVE-2022-23541": {
-      "epss": 0.00826,
-      "percentile": 0.58794
-    },
-    "CVE-2022-23540": {
-      "epss": 0.00583,
-      "percentile": 0.49339
-    },
-    "CVE-2022-23539": {
-      "epss": 0.00535,
-      "percentile": 0.46627
-    },
-    "CVE-2022-22970": {
-      "epss": 0.01962,
-      "percentile": 0.81085
-    },
-    "CVE-2022-22965": {
-      "epss": 0.99638,
-      "percentile": 0.99948
-    },
-    "CVE-2021-45046": {
-      "epss": 0.99978,
-      "percentile": 0.99978
-    },
-    "CVE-2021-44832": {
-      "epss": 0.97906,
-      "percentile": 0.99907
-    },
-    "CVE-2021-23337": {
-      "epss": 0.20608,
-      "percentile": 0.9759
-    },
-    "CVE-2020-8203": {
-      "epss": 0.05213,
-      "percentile": 0.92738
-    },
-    "CVE-2020-36518": {
-      "epss": 0.0486,
-      "percentile": 0.92296
-    },
-    "CVE-2020-28500": {
-      "epss": 0.07424,
-      "percentile": 0.94614
-    },
-    "CVE-2020-15084": {
-      "epss": 0.01077,
-      "percentile": 0.66188
+    "CVE-2026-112390": {
+      "epss": 0.00593,
+      "percentile": 0.49805
     }
   },
   "cisa_kev": [
-    "CVE-2021-45046",
-    "CVE-2022-22965"
+    "CVE-2021-45046"
   ],
   "openssf": {
+    "expressjs/cors": {
+      "github_repo": "expressjs/cors",
+      "score": 6.9,
+      "date": "2026-11-30",
+      "checks": {
+        "Maintained": 0,
+        "Dependency-Update-Tool": 10,
+        "Code-Review": 9,
+        "Vulnerabilities": 10,
+        "Branch-Protection": 0,
+        "Signed-Releases": -1
+      }
+    },
     "expressjs/express": {
       "github_repo": "expressjs/express",
       "score": 8.9,
@@ -440,17 +1076,26 @@
         "Branch-Protection": -1
       }
     },
-    "lodash/lodash": {
-      "github_repo": "lodash/lodash",
-      "score": 6.4,
-      "date": "2026-12-01",
+    "auth0/express-jwt": {
+      "github_repo": "auth0/express-jwt",
+      "score": 5.3,
+      "date": "2026-11-30",
       "checks": {
-        "Dependency-Update-Tool": 10,
-        "Maintained": 3,
-        "Code-Review": 7,
+        "Code-Review": 4,
+        "Maintained": 0,
         "Signed-Releases": -1,
-        "Branch-Protection": -1,
-        "Vulnerabilities": 0
+        "Branch-Protection": 8
+      }
+    },
+    "helmetjs/helmet": {
+      "github_repo": "helmetjs/helmet",
+      "score": 7.2,
+      "date": "2026-11-23",
+      "checks": {
+        "Code-Review": 0,
+        "Maintained": 6,
+        "Signed-Releases": -1,
+        "Branch-Protection": -1
       }
     },
     "auth0/node-jsonwebtoken": {
@@ -464,15 +1109,122 @@
         "Branch-Protection": 8
       }
     },
-    "auth0/express-jwt": {
-      "github_repo": "auth0/express-jwt",
-      "score": 5.3,
+    "apache/logging-log4j2": {
+      "github_repo": "apache/logging-log4j2",
+      "score": 8.3,
+      "date": "2024-04-22",
+      "checks": {
+        "Branch-Protection": -1,
+        "Code-Review": 1,
+        "Dependency-Update-Tool": 10,
+        "Maintained": 10,
+        "Signed-Releases": -1,
+        "Vulnerabilities": 10
+      }
+    },
+    "apache/commons-text": {
+      "github_repo": "apache/commons-text",
+      "score": 8.4,
       "date": "2026-11-30",
       "checks": {
-        "Code-Review": 4,
-        "Maintained": 0,
+        "Dependency-Update-Tool": 10,
+        "Code-Review": 0,
+        "Maintained": 10,
         "Signed-Releases": -1,
-        "Branch-Protection": 8
+        "Branch-Protection": 3,
+        "Vulnerabilities": 10
+      }
+    },
+    "psf/requests": {
+      "github_repo": "psf/requests",
+      "score": 7.7,
+      "date": "2026-11-30",
+      "checks": {
+        "Maintained": 3,
+        "Code-Review": 10,
+        "Branch-Protection": -1,
+        "Signed-Releases": 0
+      }
+    },
+    "urllib3/urllib3": {
+      "github_repo": "urllib3/urllib3",
+      "score": 8.7,
+      "date": "2026-12-06",
+      "checks": {
+        "Code-Review": 8,
+        "Dependency-Update-Tool": 10,
+        "Maintained": 10,
+        "Vulnerabilities": 10,
+        "Signed-Releases": 2,
+        "Branch-Protection": 5
+      }
+    },
+    "django/django": {
+      "github_repo": "django/django",
+      "score": 6.5,
+      "date": "2026-11-30",
+      "checks": {
+        "Maintained": 10,
+        "Code-Review": 7,
+        "Signed-Releases": -1,
+        "Branch-Protection": -1
+      }
+    },
+    "python-pillow/Pillow": {
+      "github_repo": "python-pillow/Pillow",
+      "score": 6.9,
+      "date": "2026-11-30",
+      "checks": {
+        "Maintained": 10,
+        "Code-Review": 6,
+        "Signed-Releases": 0,
+        "Branch-Protection": 3
+      }
+    },
+    "pyca/cryptography": {
+      "github_repo": "pyca/cryptography",
+      "score": 8.5,
+      "date": "2026-11-23",
+      "checks": {
+        "Maintained": 10,
+        "Code-Review": 10,
+        "Signed-Releases": -1,
+        "Branch-Protection": -1
+      }
+    },
+    "yaml/pyyaml": {
+      "github_repo": "yaml/pyyaml",
+      "score": 5.1,
+      "date": "2026-11-16",
+      "checks": {
+        "Code-Review": 2,
+        "Maintained": 2,
+        "Signed-Releases": -1,
+        "Branch-Protection": -1
+      }
+    },
+    "pallets/jinja": {
+      "github_repo": "pallets/jinja",
+      "score": 5.9,
+      "date": "2026-11-30",
+      "checks": {
+        "Code-Review": 0,
+        "Maintained": 5,
+        "Signed-Releases": 10,
+        "Branch-Protection": 3
+      }
+    },
+    "lodash/lodash": {
+      "github_repo": "lodash/lodash",
+      "score": 6.4,
+      "date": "2026-12-01",
+      "checks": {
+        "Dependency-Update-Tool": 10,
+        "Maintained": 3,
+        "Code-Review": 7,
+        "Signed-Releases": -1,
+        "Branch-Protection": -1,
+        "Vulnerabilities": 0
       }
     },
     "axios/axios": {
@@ -518,60 +1270,6 @@
         "Branch-Protection": 0,
         "Signed-Releases": 0
       }
-    },
-    "apache/logging-log4j2": {
-      "github_repo": "apache/logging-log4j2",
-      "score": 8.3,
-      "date": "2024-04-22",
-      "checks": {
-        "Branch-Protection": -1,
-        "Code-Review": 1,
-        "Dependency-Update-Tool": 10,
-        "Maintained": 10,
-        "Signed-Releases": -1,
-        "Vulnerabilities": 10
-      }
-    },
-    "spring-projects/spring-framework": {
-      "github_repo": "spring-projects/spring-framework",
-      "score": 6.2,
-      "date": "2026-11-30",
-      "checks": {
-        "Maintained": 10,
-        "Code-Review": 3,
-        "Signed-Releases": -1,
-        "Branch-Protection": 3
-      }
-    },
-    "apache/commons-text": {
-      "github_repo": "apache/commons-text",
-      "score": 8.4,
-      "date": "2026-11-30",
-      "checks": {
-        "Dependency-Update-Tool": 10,
-        "Code-Review": 0,
-        "Maintained": 10,
-        "Signed-Releases": -1,
-        "Branch-Protection": 3,
-        "Vulnerabilities": 10
-      }
-    },
-    "FasterXML/jackson-databind": {
-      "github_repo": "FasterXML/jackson-databind",
-      "score": 7.8,
-      "date": "2026-11-30",
-      "checks": {
-        "Maintained": 10,
-        "Code-Review": 0,
-        "Signed-Releases": -1,
-        "Branch-Protection": 3
-      }
-    },
-    "qos-ch/slf4j": {
-      "github_repo": "qos-ch/slf4j",
-      "score": null,
-      "date": "",
-      "checks": {}
     }
   }
 }

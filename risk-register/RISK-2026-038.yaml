@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-038
+finding_key: "owasp-juice-shop-v15.0.0::hbs::CVE-2021-32822"
+title: CVE-2021-32822 in hbs@4.0.4
+category: Supply Chain Vulnerability
+repository: owasp-juice-shop-v15.0.0
+cve_id: CVE-2021-32822
+affected_component: hbs@4.0.4
+ecosystem: npm
+fixed_version: null
+cvss_score: 7.5
+epss_probability: 0.0098
+cisa_kev: false
+openssf_score: null
+inherent_risk_score: 30.3
+residual_risk_score: 30.3
+inherent_likelihood: 1
+inherent_impact: 4
+residual_likelihood: 1
+residual_impact: 4
+risk_tier: Low
+status: Open
+risk_owner: owasp-juice-shop-v15.0.0-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-03-07
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 7.5, EPSS 1.0%, KEV=False)."

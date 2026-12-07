@@ -1,0 +1,42 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2026-006
+finding_key: "historical::node16-base::CVE-2023-38545"
+title: CVE-2023-38545 — libcurl SOCKS5 Heap Buffer Overflow (EXPIRED WAIVER)
+category: Supply Chain Vulnerability
+repository: legacy-node16-worker
+cve_id: CVE-2023-38545
+affected_component: curl@8.3.0
+ecosystem: Container/OS
+fixed_version: 8.4.0
+cvss_score: 9.8
+epss_probability: 0.891
+cisa_kev: false
+openssf_score: 8.2
+inherent_risk_score: 65.9
+residual_risk_score: 36.2
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 3
+residual_impact: 4
+risk_tier: High
+status: Accepted
+risk_owner: worker-infra-team
+detected_date: 2026-09-10
+sla_due_date: 2026-10-10
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - Outbound SOCKS5 proxy disabled via egress NetworkPolicy
+business_justification: Node 16 container image migration to Node 20 LTS delayed until Q4 freeze lifts.
+approved_by: "@vp-engineering"
+pr_reference: "PR #31"
+expiration_date: 2026-11-30
+audit_log:
+  - date: 2026-09-10
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Detected libcurl 8.3.0 in node:16 base image."
+  - date: 2026-09-15
+    actor: "@vp-engineering"
+    action: PR_ACCEPTED
+    note: "Temporary waiver approved via PR #31 through 2026-11-30."

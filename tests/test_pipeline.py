@@ -16,7 +16,13 @@ from src.risk_engine import (
     score_vulnerability_finding,
     sync_risk_register_files,
 )
-from src.sbom_parser import parse_cyclonedx_sbom, parse_grype_report
+from src.sbom_parser import (
+    parse_cyclonedx_sbom,
+    parse_grype_report,
+    parse_maven_pom_xml,
+    parse_npm_package_json,
+    parse_requirements_txt,
+)
 from src.models import VulnerabilityFinding
 from src.yaml_io import dump_yaml, load_yaml, save_yaml_file
 
@@ -53,6 +59,39 @@ class TestYamlAndSbom(unittest.TestCase):
         self.assertGreaterEqual(len(lodash.introduced_by), 1)
         express = next(c for c in comps if c.name == "express")
         self.assertFalse(express.is_transitive)
+
+    def test_real_pinned_oss_manifests_parse_cleanly(self) -> None:
+        js_repo, js_comps = parse_npm_package_json(
+            ROOT_DIR / "targets" / "owasp-juice-shop-v15.0.0" / "package.json"
+        )
+        self.assertEqual(js_repo, "owasp-juice-shop-v15.0.0")
+        self.assertGreaterEqual(len(js_comps), 20)
+
+        l4j_repo, l4j_comps = parse_maven_pom_xml(
+            ROOT_DIR / "targets" / "apache-log4j-2.14.1" / "pom.xml"
+        )
+        self.assertEqual(l4j_repo, "apache-log4j-2.14.1")
+        self.assertTrue(
+            any(c.name == "org.apache.logging.log4j:log4j-core" and c.version == "2.14.1" for c in l4j_comps)
+        )
+
+        wg_repo, wg_comps = parse_maven_pom_xml(
+            ROOT_DIR / "targets" / "owasp-webgoat-v2023.8" / "pom.xml"
+        )
+        self.assertEqual(wg_repo, "owasp-webgoat-v2023.8")
+        self.assertGreaterEqual(len(wg_comps), 1)
+
+        py_repo, py_comps = parse_requirements_txt(
+            ROOT_DIR / "targets" / "legacy-python-api" / "requirements.txt"
+        )
+        self.assertEqual(py_repo, "legacy-python-api")
+        self.assertEqual(len(py_comps), 7)
+
+    def test_historical_risk_register_loads(self) -> None:
+        all_entries = load_risk_register(ROOT_DIR / "risk-register", include_historical=True)
+        hist_ids = [e.risk_id for e in all_entries if e.risk_id.startswith("HIST-")]
+        self.assertGreaterEqual(len(hist_ids), 12)
+        self.assertIn("HIST-2024-001", hist_ids)  # XZ Utils CVE-2024-3094
 
     def test_grype_report_parser(self) -> None:
         grype_sample = {

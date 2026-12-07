@@ -1,0 +1,43 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2024-012
+finding_key: "historical::polyfill-cdn::SUPPLY-CHAIN-POLYFILL-2024"
+title: SUPPLY-CHAIN-POLYFILL-2024 — Third-Party CDN Domain Takeover (polyfill.io)
+category: Supply Chain Vulnerability
+repository: marketing-web-portal
+cve_id: SUPPLY-CHAIN-POLYFILL-2024
+affected_component: cdn.polyfill.io/v3/polyfill.min.js
+ecosystem: Frontend CDN
+fixed_version: Self-hosted bundle + Subresource Integrity (SRI)
+cvss_score: 9.1
+epss_probability: 0.91
+cisa_kev: false
+openssf_score: null
+inherent_risk_score: 63.7
+residual_risk_score: 0.0
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 1
+residual_impact: 1
+risk_tier: High
+status: Mitigated
+risk_owner: web-security-team
+detected_date: 2024-06-25
+sla_due_date: 2024-07-02
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - Removed external polyfill.io script tag
+  - Enforced strict CSP script-src and SRI hashes
+business_justification: null
+approved_by: "@web-sec-lead"
+pr_reference: "PR #104"
+expiration_date: null
+audit_log:
+  - date: 2024-06-25
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: Supply chain compromise alert on polyfill.io CDN domain.
+  - date: 2024-06-25
+    actor: "@web-sec-lead"
+    action: AUTO_MITIGATED
+    note: "Migrated to self-hosted bundle and locked CSP via PR #104."

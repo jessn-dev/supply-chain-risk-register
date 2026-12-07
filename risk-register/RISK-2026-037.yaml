@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-037
+finding_key: "owasp-juice-shop-v15.0.0::grunt::CVE-2020-7729"
+title: CVE-2020-7729 in grunt@1.2.1
+category: Supply Chain Vulnerability
+repository: owasp-juice-shop-v15.0.0
+cve_id: CVE-2020-7729
+affected_component: grunt@1.2.1
+ecosystem: npm
+fixed_version: 1.3.0
+cvss_score: 8.8
+epss_probability: 0.023
+cisa_kev: false
+openssf_score: null
+inherent_risk_score: 35.9
+residual_risk_score: 35.9
+inherent_likelihood: 1
+inherent_impact: 4
+residual_likelihood: 1
+residual_impact: 4
+risk_tier: Medium
+status: Open
+risk_owner: owasp-juice-shop-v15.0.0-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-02-05
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 8.8, EPSS 2.3%, KEV=False)."

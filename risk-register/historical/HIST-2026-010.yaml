@@ -1,0 +1,37 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2026-010
+finding_key: "historical::marsdb::OPENSSF-ABANDONED-MAINTAINER"
+title: OPENSSF-LOW-HEALTH — Unmaintained Upstream Dependency (c58/marsdb · Score 2.6/10)
+category: Maintainer Health
+repository: owasp-juice-shop-v15.0.0
+cve_id: OPENSSF-LOW-HEALTH
+affected_component: marsdb@0.6.11
+ecosystem: npm
+fixed_version: Replace with actively maintained embedded DB
+cvss_score: 0.0
+epss_probability: 0.0
+cisa_kev: false
+openssf_score: 2.6
+inherent_risk_score: 66.6
+residual_risk_score: 66.6
+inherent_likelihood: 3
+inherent_impact: 3
+residual_likelihood: 3
+residual_impact: 3
+risk_tier: High
+status: Open
+risk_owner: appsec-supply-chain
+detected_date: 2026-11-28
+sla_due_date: 2026-12-28
+last_scanned_date: 2026-12-06
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-11-28
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "OpenSSF Scorecard score 2.6/10 (Maintained=0, Branch-Protection=0) flagged zero-CVE abandonment risk."

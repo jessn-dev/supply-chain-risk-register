@@ -1,0 +1,43 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2026-007
+finding_key: "historical::confluence::CVE-2023-22515"
+title: CVE-2023-22515 — Atlassian Confluence Broken Access Control (EXPIRING WAIVER)
+category: Supply Chain Vulnerability
+repository: internal-wiki-portal
+cve_id: CVE-2023-22515
+affected_component: atlassian-confluence@8.4.2
+ecosystem: Enterprise App
+fixed_version: 8.5.2
+cvss_score: 9.8
+epss_probability: 0.971
+cisa_kev: true
+openssf_score: null
+inherent_risk_score: 93.3
+residual_risk_score: 51.3
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 3
+residual_impact: 4
+risk_tier: Critical
+status: Accepted
+risk_owner: corp-it-apps
+detected_date: 2026-11-01
+sla_due_date: 2026-11-08
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - Blocked /setup/* endpoints at reverse proxy
+  - Restricted access to corporate VPN + SSO only
+business_justification: Migration to Atlassian Cloud scheduled for 2026-12-18; on-prem server isolated from public internet.
+approved_by: "@ciso-approver"
+pr_reference: "PR #44"
+expiration_date: 2026-12-19
+audit_log:
+  - date: 2026-11-01
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: CISA KEV hit on legacy on-prem wiki instance.
+  - date: 2026-11-03
+    actor: "@ciso-approver"
+    action: PR_ACCEPTED
+    note: "Short-term waiver approved via PR #44 pending cloud cutover on 2026-12-18."

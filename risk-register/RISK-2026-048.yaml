@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-048
+finding_key: "apache-log4j-2.14.1::org.apache.logging.log4j:log4j-core::CVE-2021-44832"
+title: "CVE-2021-44832 in org.apache.logging.log4j:log4j-core@2.14.1"
+category: Supply Chain Vulnerability
+repository: apache-log4j-2.14.1
+cve_id: CVE-2021-44832
+affected_component: "org.apache.logging.log4j:log4j-core@2.14.1"
+ecosystem: Maven
+fixed_version: 2.3.2
+cvss_score: 8.8
+epss_probability: 0.9791
+cisa_kev: false
+openssf_score: 8.3
+inherent_risk_score: 64.6
+residual_risk_score: 64.6
+inherent_likelihood: 5
+inherent_impact: 4
+residual_likelihood: 5
+residual_impact: 4
+risk_tier: High
+status: Open
+risk_owner: apache-log4j-2.14.1-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-01-06
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 8.8, EPSS 97.9%, KEV=False)."

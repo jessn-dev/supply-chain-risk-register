@@ -1,0 +1,43 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2024-001
+finding_key: "historical::xz-utils::CVE-2024-3094"
+title: CVE-2024-3094 — XZ Utils Supply Chain Backdoor (liblzma5)
+category: Supply Chain Vulnerability
+repository: base-container-images
+cve_id: CVE-2024-3094
+affected_component: xz-utils@5.6.0
+ecosystem: Debian/Linux
+fixed_version: 5.4.1 / 5.6.2
+cvss_score: 10.0
+epss_probability: 0.942
+cisa_kev: true
+openssf_score: 3.8
+inherent_risk_score: 100.0
+residual_risk_score: 0.0
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 1
+residual_impact: 1
+risk_tier: Critical
+status: Mitigated
+risk_owner: platform-security-team
+detected_date: 2024-03-29
+sla_due_date: 2024-04-05
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - Pinned Debian stable base image (xz 5.4.1)
+  - Cosign SBOM provenance attestation enforced
+business_justification: null
+approved_by: "@platform-sec-lead"
+pr_reference: "PR #118"
+expiration_date: null
+audit_log:
+  - date: 2024-03-29
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: Emergency supply-chain advisory triggered on xz-utils 5.6.0 in canary container image.
+  - date: 2024-03-30
+    actor: "@platform-sec-lead"
+    action: AUTO_MITIGATED
+    note: "Rolled back base image to Debian Bookworm xz 5.4.1 via PR #118; verified clean via Syft SBOM."

@@ -59,24 +59,24 @@ jobs:
       - name: Prepare output directory
         run: mkdir -p output
 
-      - name: Generate CycloneDX SBOM with Anchore Syft
+      - name: Generate CycloneDX SBOM of Pinned Real OSS Targets with Anchore Syft
         uses: anchore/sbom-action@v0
         with:
-          path: .
+          path: targets
           format: cyclonedx-json
-          output-file: output/repo-syft-sbom.cdx.json
+          output-file: output/targets-syft-sbom.cdx.json
 
       - name: Scan SBOM for Vulnerabilities with Anchore Grype
         uses: anchore/scan-action@v4
         with:
-          sbom: output/repo-syft-sbom.cdx.json
+          sbom: output/targets-syft-sbom.cdx.json
           fail-build: false
           output-format: json
 
       - name: Run unit test suite
         run: python3 -m unittest discover -s tests -v
 
-      - name: Enrich SBOMs (OSV.dev + EPSS + CISA KEV + OpenSSF) & Sync Risk Register
+      - name: Enrich Real OSS Targets (OSV.dev + EPSS + CISA KEV + OpenSSF) & Sync Risk Register
         run: |
           EXTRA_FLAGS=""
           if [ "${{ inputs.offline }}" = "true" ]; then
@@ -88,8 +88,6 @@ jobs:
             EXTRA_FLAGS="$EXTRA_FLAGS --enforce-policy-gate"
           fi
           python3 sync_risk_register.py \
-            --sbom targets/juice-shop-sbom.cdx.json \
-            --sbom targets/log4j-service-sbom.cdx.json \
             --output-dir output \
             $EXTRA_FLAGS
 
@@ -114,7 +112,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           rm -rf site
-          mkdir -p site/src site/config site/data site/targets site/risk-register
+          mkdir -p site/src site/config site/data
 
           # 1. Interactive Streamlit Explorer (Stlite WebAssembly) at /
           cp index.html site/index.html
@@ -122,9 +120,8 @@ jobs:
           cp src/*.py site/src/
           cp config/risk_policy.json site/config/risk_policy.json
           cp data/offline_intel_snapshot.json site/data/offline_intel_snapshot.json
-          cp targets/*.cdx.json site/targets/
-          cp risk-register/*.yaml site/risk-register/
-          cp risk-register/manifest.json site/risk-register/manifest.json
+          cp -r targets site/targets
+          cp -r risk-register site/risk-register
 
           # 2. Auto-generated Executive Static HTML Risk Register at /report.html
           cp output/risk_register_dashboard.html site/report.html

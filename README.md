@@ -71,9 +71,18 @@ $$\text{Inherent Risk Score} = \min\!\Big(100,\; 0.40 \times (\text{CVSS} \times
 
 ---
 
-## 3. Dual Presentation: Streamlit Explorer + GitHub Pages Static Report
+## 3. Real Public Test Data & Dual Live Dashboards
 
-1. **Interactive Streamlit Explorer ([app.py](app.py) / [index.html](index.html)):** Filter risks by repository, status, and tier; inspect SBOM transitive dependency chains and OpenSSF Scorecard checks; drag the **Fast-Forward Clock (+Days)** slider to watch PR risk acceptances expire and auto-reopen in real time; test Policy Gate thresholds; and generate ready-to-commit Risk Acceptance PR YAML files.
+### Pinned Open-Source Targets (`/targets/`) & Historical Register (`/risk-register/historical/`)
+- **`targets/owasp-juice-shop-v15.0.0/package.json`** — Real pinned manifest from `juice-shop/juice-shop@v15.0.0` (Node.js/npm).
+- **`targets/apache-log4j-2.14.1/pom.xml`** — Real pinned Maven POM from `apache/logging-log4j2@rel/2.14.1` (triggers live Log4Shell / CISA KEV & ~100% EPSS hits).
+- **`targets/owasp-webgoat-v2023.8/pom.xml`** — Real pinned Spring Boot Maven POM from `WebGoat/WebGoat@v2023.8`.
+- **`targets/legacy-python-api/requirements.txt`** — Pinned historical PyPI stack (`Django`, `requests`, `urllib3`, `Pillow`, `cryptography`).
+- **`targets/juice-shop-sbom.cdx.json`** — CycloneDX 1.5 SBOM demonstrating transitive dependency graph resolution & copyleft (`GPL-3.0-only`) license detection.
+- **`risk-register/historical/HIST-*.yaml`** — 12 seeded real-world supply-chain incidents (**XZ Utils `CVE-2024-3094`**, **MOVEit `CVE-2023-34362`**, **Log4Shell `CVE-2021-44228`**, **OpenSSL Heartbleed**, **PAN-OS `CVE-2024-3400` Overdue SLA**, **curl `CVE-2023-38545` Expired Waiver**, **Confluence `CVE-2023-22515` Expiring Waiver**, and zero-CVE **OpenSSF maintainer hygiene**) so heatmaps and Executive Escalation views are immediately populated on day one.
+
+### Dual Presentation: Streamlit Explorer + GitHub Pages Static Report
+1. **Interactive Streamlit Explorer ([app.py](app.py) / [index.html](index.html)):** View the **Executive Escalation Queue** (overdue SLAs, expired waivers, CISA KEVs); filter risks by repository, status, and tier; inspect multi-ecosystem SBOM/manifest trees and OpenSSF Scorecard checks; drag the **Fast-Forward Clock (+Days)** slider to watch PR risk acceptances expire and auto-reopen in real time; test Policy Gate thresholds; and generate ready-to-commit Risk Acceptance PR YAML files.
 2. **Auto-Generated GitHub Pages Static HTML Dashboard ([output/risk_register_dashboard.html](output/risk_register_dashboard.html)):** Rebuilt automatically by [`.github/workflows/supply-chain-risk-pipeline.yml`](.github/workflows/supply-chain-risk-pipeline.yml) on every push and daily schedule—requiring zero server runtime to browse live 5×5 Inherent vs. Residual Heatmaps, SLA Breach Countdowns, SBOM dependency trees, and the Risk Acceptance Audit Log.
 
 ---

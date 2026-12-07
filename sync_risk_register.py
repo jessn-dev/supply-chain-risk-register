@@ -30,12 +30,15 @@ from src.risk_engine import (
     load_risk_policy,
     sync_risk_register_files,
 )
-from src.sbom_parser import parse_cyclonedx_sbom, parse_grype_report
+from src.sbom_parser import parse_grype_report, parse_target_manifest
 
 BASE_DIR = Path(__file__).resolve().parent
 DEFAULT_TARGETS = [
+    BASE_DIR / "targets" / "owasp-juice-shop-v15.0.0" / "package.json",
+    BASE_DIR / "targets" / "apache-log4j-2.14.1" / "pom.xml",
+    BASE_DIR / "targets" / "owasp-webgoat-v2023.8" / "pom.xml",
+    BASE_DIR / "targets" / "legacy-python-api" / "requirements.txt",
     BASE_DIR / "targets" / "juice-shop-sbom.cdx.json",
-    BASE_DIR / "targets" / "log4j-service-sbom.cdx.json",
 ]
 DEFAULT_POLICY = BASE_DIR / "config" / "risk_policy.json"
 DEFAULT_REGISTER_DIR = BASE_DIR / "risk-register"
@@ -176,7 +179,7 @@ def main(argv: list[str] | None = None) -> int:
     all_components: list[SbomComponent] = []
 
     for spath in sbom_paths:
-        repo_name, comps = parse_cyclonedx_sbom(spath)
+        repo_name, comps = parse_target_manifest(spath)
         parsed_repos.append((repo_name, str(spath), comps))
         all_components.extend(comps)
 

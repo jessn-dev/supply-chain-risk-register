@@ -1,0 +1,41 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2026-005
+finding_key: "historical::pan-os::CVE-2024-3400"
+title: CVE-2024-3400 — PAN-OS GlobalProtect Command Injection (OVERDUE SLA)
+category: Supply Chain Vulnerability
+repository: edge-network-gateway
+cve_id: CVE-2024-3400
+affected_component: palo-alto-pan-os@11.1.2
+ecosystem: Network Appliance
+fixed_version: 11.1.2-h3
+cvss_score: 10.0
+epss_probability: 0.974
+cisa_kev: true
+openssf_score: null
+inherent_risk_score: 94.2
+residual_risk_score: 94.2
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 5
+residual_impact: 5
+risk_tier: Critical
+status: Open
+risk_owner: netsec-operations
+detected_date: 2026-11-18
+sla_due_date: 2026-11-25
+last_scanned_date: 2026-12-06
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-11-18
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: CISA KEV actively exploited vulnerability detected on DR edge firewall. 7-day Critical SLA assigned.
+  - date: 2026-11-26
+    actor: ci-risk-pipeline
+    action: SLA_ESCALATION
+    note: SLA breached (due 2026-11-25); escalated to CISO Executive Escalation queue.

@@ -257,54 +257,63 @@ def should_register_finding(finding: VulnerabilityFinding, policy: dict[str, Any
     return False
 
 
-def load_risk_register(register_dir: str | Path) -> list[RiskRegisterEntry]:
-    """Load all `/risk-register/RISK-*.yaml` entries sorted by risk_id."""
+def _entry_from_yaml(raw: dict[str, Any]) -> RiskRegisterEntry:
+    return RiskRegisterEntry(
+        risk_id=str(raw["risk_id"]),
+        finding_key=str(raw["finding_key"]),
+        title=str(raw["title"]),
+        category=str(raw.get("category", "Supply Chain Vulnerability")),
+        repository=str(raw["repository"]),
+        cve_id=str(raw["cve_id"]),
+        affected_component=str(raw["affected_component"]),
+        ecosystem=str(raw.get("ecosystem", "Unknown")),
+        fixed_version=raw.get("fixed_version"),
+        cvss_score=float(raw.get("cvss_score", 0.0)),
+        epss_probability=float(raw.get("epss_probability", 0.0)),
+        cisa_kev=bool(raw.get("cisa_kev", False)),
+        openssf_score=(
+            float(raw["openssf_score"])
+            if raw.get("openssf_score") is not None
+            else None
+        ),
+        inherent_risk_score=float(raw.get("inherent_risk_score", 0.0)),
+        residual_risk_score=float(raw.get("residual_risk_score", 0.0)),
+        inherent_likelihood=int(raw.get("inherent_likelihood", 3)),
+        inherent_impact=int(raw.get("inherent_impact", 3)),
+        residual_likelihood=int(raw.get("residual_likelihood", 3)),
+        residual_impact=int(raw.get("residual_impact", 3)),
+        risk_tier=str(raw.get("risk_tier", "Medium")),
+        status=str(raw.get("status", "Open")),
+        risk_owner=str(raw.get("risk_owner", "appsec-team")),
+        detected_date=str(raw.get("detected_date", "")),
+        sla_due_date=str(raw.get("sla_due_date", "")),
+        last_scanned_date=str(raw.get("last_scanned_date", "")),
+        compensating_controls=list(raw.get("compensating_controls") or []),
+        business_justification=raw.get("business_justification"),
+        approved_by=raw.get("approved_by"),
+        pr_reference=raw.get("pr_reference"),
+        expiration_date=raw.get("expiration_date"),
+        audit_log=list(raw.get("audit_log") or []),
+    )
+
+
+def load_risk_register(
+    register_dir: str | Path, *, include_historical: bool = True
+) -> list[RiskRegisterEntry]:
+    """Load `/risk-register/RISK-*.yaml` and optionally `/risk-register/historical/HIST-*.yaml`."""
     reg_path = Path(register_dir)
     if not reg_path.exists():
         return []
 
     entries: list[RiskRegisterEntry] = []
     for yml_file in sorted(reg_path.glob("RISK-*.yaml")):
-        raw = load_yaml_file(yml_file)
-        entries.append(
-            RiskRegisterEntry(
-                risk_id=str(raw["risk_id"]),
-                finding_key=str(raw["finding_key"]),
-                title=str(raw["title"]),
-                category=str(raw.get("category", "Supply Chain Vulnerability")),
-                repository=str(raw["repository"]),
-                cve_id=str(raw["cve_id"]),
-                affected_component=str(raw["affected_component"]),
-                ecosystem=str(raw.get("ecosystem", "Unknown")),
-                fixed_version=raw.get("fixed_version"),
-                cvss_score=float(raw.get("cvss_score", 0.0)),
-                epss_probability=float(raw.get("epss_probability", 0.0)),
-                cisa_kev=bool(raw.get("cisa_kev", False)),
-                openssf_score=(
-                    float(raw["openssf_score"])
-                    if raw.get("openssf_score") is not None
-                    else None
-                ),
-                inherent_risk_score=float(raw.get("inherent_risk_score", 0.0)),
-                residual_risk_score=float(raw.get("residual_risk_score", 0.0)),
-                inherent_likelihood=int(raw.get("inherent_likelihood", 3)),
-                inherent_impact=int(raw.get("inherent_impact", 3)),
-                residual_likelihood=int(raw.get("residual_likelihood", 3)),
-                residual_impact=int(raw.get("residual_impact", 3)),
-                risk_tier=str(raw.get("risk_tier", "Medium")),
-                status=str(raw.get("status", "Open")),
-                risk_owner=str(raw.get("risk_owner", "appsec-team")),
-                detected_date=str(raw.get("detected_date", "")),
-                sla_due_date=str(raw.get("sla_due_date", "")),
-                last_scanned_date=str(raw.get("last_scanned_date", "")),
-                compensating_controls=list(raw.get("compensating_controls") or []),
-                business_justification=raw.get("business_justification"),
-                approved_by=raw.get("approved_by"),
-                pr_reference=raw.get("pr_reference"),
-                expiration_date=raw.get("expiration_date"),
-                audit_log=list(raw.get("audit_log") or []),
-            )
-        )
+        entries.append(_entry_from_yaml(load_yaml_file(yml_file)))
+
+    if include_historical:
+        hist_dir = reg_path / "historical"
+        if hist_dir.exists():
+            for yml_file in sorted(hist_dir.glob("*.yaml")):
+                entries.append(_entry_from_yaml(load_yaml_file(yml_file)))
     return entries
 
 
@@ -368,7 +377,7 @@ def sync_risk_register_files(
     today_str = today_dt.strftime("%Y-%m-%d")
     sla_map: dict[str, int] = policy["sla_days_by_tier"]
 
-    existing = load_risk_register(register_dir)
+    existing = load_risk_register(register_dir, include_historical=False)
     by_key: dict[str, RiskRegisterEntry] = {e.finding_key: e for e in existing}
     existing_ids: set[str] = {e.risk_id for e in existing}
 
@@ -515,22 +524,29 @@ def sync_risk_register_files(
             _compute_residual(entry)
             stats["auto_mitigated"] += 1
 
-    all_entries = sorted(by_key.values(), key=lambda e: e.risk_id)
+    live_entries = sorted(by_key.values(), key=lambda e: e.risk_id)
+    reg_path = Path(register_dir)
+    hist_dir = reg_path / "historical"
+    historical_files = sorted(hist_dir.glob("*.yaml")) if hist_dir.exists() else []
+    historical_entries = [_entry_from_yaml(load_yaml_file(p)) for p in historical_files]
+
     if write_files:
-        reg_path = Path(register_dir)
         reg_path.mkdir(parents=True, exist_ok=True)
-        for entry in all_entries:
+        for entry in live_entries:
             save_yaml_file(
                 reg_path / f"{entry.risk_id}.yaml",
                 entry.to_dict(),
                 header_comment=YAML_HEADER,
             )
+        manifest_paths = [f"{e.risk_id}.yaml" for e in live_entries] + [
+            f"historical/{p.name}" for p in historical_files
+        ]
         (reg_path / "manifest.json").write_text(
-            json.dumps([f"{e.risk_id}.yaml" for e in all_entries], indent=2),
+            json.dumps(manifest_paths, indent=2),
             encoding="utf-8",
         )
 
-    return all_entries, stats
+    return live_entries + historical_entries, stats
 
 
 def evaluate_application_gate(

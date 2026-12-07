@@ -30,7 +30,7 @@ from src.risk_engine import (
     load_risk_policy,
     load_risk_register,
 )
-from src.sbom_parser import parse_cyclonedx_sbom
+from src.sbom_parser import parse_target_manifest
 from src.yaml_io import dump_yaml
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -38,8 +38,11 @@ POLICY_PATH = BASE_DIR / "config" / "risk_policy.json"
 REGISTER_DIR = BASE_DIR / "risk-register"
 SNAPSHOT_PATH = BASE_DIR / "data" / "offline_intel_snapshot.json"
 TARGET_SBOMS = [
+    BASE_DIR / "targets" / "owasp-juice-shop-v15.0.0" / "package.json",
+    BASE_DIR / "targets" / "apache-log4j-2.14.1" / "pom.xml",
+    BASE_DIR / "targets" / "owasp-webgoat-v2023.8" / "pom.xml",
+    BASE_DIR / "targets" / "legacy-python-api" / "requirements.txt",
     BASE_DIR / "targets" / "juice-shop-sbom.cdx.json",
-    BASE_DIR / "targets" / "log4j-service-sbom.cdx.json",
 ]
 IS_BROWSER_WASM = sys.platform == "emscripten"
 
@@ -175,11 +178,11 @@ def main() -> None:
     raw_entries = load_risk_register(REGISTER_DIR)
     intel_snapshot = json.loads(SNAPSHOT_PATH.read_text(encoding="utf-8")) if SNAPSHOT_PATH.exists() else {}
 
-    # Load SBOM component trees
+    # Load SBOM & real pinned manifest component trees
     repo_sboms: dict[str, tuple[str, list[Any]]] = {}
     for spath in TARGET_SBOMS:
         if spath.exists():
-            rname, comps = parse_cyclonedx_sbom(spath)
+            rname, comps = parse_target_manifest(spath)
             repo_sboms[rname] = (str(spath), comps)
 
     openssf_raw = intel_snapshot.get("openssf", {})
@@ -326,6 +329,45 @@ def main() -> None:
     k2.metric("Unaccepted CISA KEVs", kev_open, "Immediate 7-day SLA", delta_color="inverse")
     k3.metric("Overdue Remediation SLAs", overdue_open, f"As of {sim_date}", delta_color="inverse")
     k4.metric("Deployment Policy Gates", f"{blocked_count}/{len(app_reports)} BLOCKED", f"Max Score ≤ {max_app_score:.0f}", delta_color="inverse")
+
+    # Executive Escalation Queue (Overdue SLAs, Expired Waivers, Open CISA KEVs)
+    escalations = [
+        e
+        for e in open_list
+        if e.cisa_kev
+        or (
+            _parse_iso_date(e.sla_due_date) is not None
+            and (_parse_iso_date(e.sla_due_date) - sim_date).days < 0
+        )
+        or e.risk_id in auto_reopened
+    ]
+    if escalations:
+        with st.expander(f"🚨 Executive Escalation Queue ({len(escalations)} Urgent Action Items — Overdue SLAs, Expired Waivers & CISA KEVs)", expanded=True):
+            esc_rows = []
+            for e in sorted(escalations, key=lambda x: (-x.residual_risk_score, x.sla_due_date)):
+                due_dt = _parse_iso_date(e.sla_due_date)
+                days_delta = (due_dt - sim_date).days if due_dt else None
+                triggers = []
+                if e.cisa_kev:
+                    triggers.append("CISA KEV")
+                if e.risk_id in auto_reopened:
+                    triggers.append("EXPIRED WAIVER")
+                if days_delta is not None and days_delta < 0:
+                    triggers.append(f"OVERDUE {abs(days_delta)}d")
+                esc_rows.append(
+                    {
+                        "Risk ID": e.risk_id,
+                        "Trigger": " · ".join(triggers),
+                        "Repository": e.repository,
+                        "CVE": e.cve_id,
+                        "Component": e.affected_component,
+                        "EPSS (%)": round(e.epss_probability * 100.0, 1),
+                        "Residual Score": e.residual_risk_score,
+                        "Owner": e.risk_owner,
+                        "SLA Due": e.sla_due_date,
+                    }
+                )
+            st.dataframe(pd.DataFrame(esc_rows), use_container_width=True, hide_index=True)
 
     # ------------------------------------------------------------------
     # Tabs

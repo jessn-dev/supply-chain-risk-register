@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-032
+finding_key: "owasp-juice-shop-v15.0.0::dottie::CVE-2023-26132"
+title: CVE-2023-26132 in dottie@2.0.2
+category: Supply Chain Vulnerability
+repository: owasp-juice-shop-v15.0.0
+cve_id: CVE-2023-26132
+affected_component: dottie@2.0.2
+ecosystem: npm
+fixed_version: 2.0.4
+cvss_score: 7.5
+epss_probability: 0.0105
+cisa_kev: false
+openssf_score: null
+inherent_risk_score: 30.3
+residual_risk_score: 30.3
+inherent_likelihood: 1
+inherent_impact: 4
+residual_likelihood: 1
+residual_impact: 4
+risk_tier: Low
+status: Open
+risk_owner: owasp-juice-shop-v15.0.0-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-03-07
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 7.5, EPSS 1.1%, KEV=False)."

@@ -1,0 +1,43 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2021-003
+finding_key: "historical::log4j-core::CVE-2021-44228"
+title: CVE-2021-44228 — Apache Log4Shell Remote Code Execution
+category: Supply Chain Vulnerability
+repository: legacy-order-gateway
+cve_id: CVE-2021-44228
+affected_component: "org.apache.logging.log4j:log4j-core@2.14.1"
+ecosystem: Maven
+fixed_version: 2.17.1
+cvss_score: 10.0
+epss_probability: 0.9756
+cisa_kev: true
+openssf_score: 6.4
+inherent_risk_score: 96.0
+residual_risk_score: 0.0
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 1
+residual_impact: 1
+risk_tier: Critical
+status: Mitigated
+risk_owner: java-platform-eng
+detected_date: 2021-12-10
+sla_due_date: 2021-12-17
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - Upgraded log4j-core to 2.17.1
+  - Removed JndiLookup class across legacy fat JARs
+business_justification: null
+approved_by: "@java-eng-lead"
+pr_reference: "PR #19"
+expiration_date: null
+audit_log:
+  - date: 2021-12-10
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: CISA KEV Log4Shell detected in transitive Maven dependency.
+  - date: 2021-12-14
+    actor: "@java-eng-lead"
+    action: AUTO_MITIGATED
+    note: Upgraded to log4j-core 2.17.1 and verified via Grype scan.

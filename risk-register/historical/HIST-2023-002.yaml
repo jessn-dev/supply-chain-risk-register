@@ -1,0 +1,43 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2023-002
+finding_key: "historical::moveit-transfer::CVE-2023-34362"
+title: CVE-2023-34362 — Progress MOVEit Transfer Zero-Day SQL Injection
+category: Supply Chain Vulnerability
+repository: managed-file-transfer
+cve_id: CVE-2023-34362
+affected_component: progress-moveit-transfer@2022.1.5
+ecosystem: Enterprise Appliance
+fixed_version: 2023.0.1
+cvss_score: 9.8
+epss_probability: 0.9993
+cisa_kev: true
+openssf_score: null
+inherent_risk_score: 94.2
+residual_risk_score: 0.0
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 1
+residual_impact: 1
+risk_tier: Critical
+status: Mitigated
+risk_owner: secops-incident-response
+detected_date: 2023-06-02
+sla_due_date: 2023-06-09
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - External HTTP/HTTPS ingress isolated during emergency patch window
+  - Vendor hotfix applied and forensic IOC sweep completed
+business_justification: null
+approved_by: "@secops-director"
+pr_reference: CHG-2023-0602
+expiration_date: null
+audit_log:
+  - date: 2023-06-02
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: CISA KEV hit detected (EPSS 99.9%). Immediate 7-day Critical SLA applied.
+  - date: 2023-06-04
+    actor: "@secops-director"
+    action: AUTO_MITIGATED
+    note: Patched to 2023.0.1 and validated zero webshell artifacts.

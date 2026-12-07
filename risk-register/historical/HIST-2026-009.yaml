@@ -1,0 +1,42 @@
+# Historical / Seeded Supply Chain Incident Record (Real Public CVE / OpenSSF Benchmark)
+# Tracked in Git under /risk-register/historical/ to preserve institutional audit memory.
+risk_id: HIST-2026-009
+finding_key: "historical::urllib3::CVE-2023-45803"
+title: CVE-2023-45803 — PyPI urllib3 Request Body Not Stripped on 303 Redirect
+category: Supply Chain Vulnerability
+repository: legacy-python-api
+cve_id: CVE-2023-45803
+affected_component: urllib3@1.26.15
+ecosystem: PyPI
+fixed_version: 1.26.18
+cvss_score: 4.2
+epss_probability: 0.082
+cisa_kev: false
+openssf_score: 8.4
+inherent_risk_score: 19.3
+residual_risk_score: 10.6
+inherent_likelihood: 2
+inherent_impact: 2
+residual_likelihood: 1
+residual_impact: 2
+risk_tier: Medium
+status: Accepted
+risk_owner: python-backend-team
+detected_date: 2026-11-10
+sla_due_date: 2027-01-09
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - HTTP client configured with allow_redirects=False for credentialed API calls
+business_justification: Bundled with Python 3.8 container upgrade scheduled for Q1.
+approved_by: "@appsec-lead"
+pr_reference: "PR #28"
+expiration_date: 2027-02-15
+audit_log:
+  - date: 2026-11-10
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: Flagged urllib3@1.26.15 in requirements.txt.
+  - date: 2026-11-12
+    actor: "@appsec-lead"
+    action: PR_ACCEPTED
+    note: "Approved waiver via PR #28; redirects disabled on sensitive routes."

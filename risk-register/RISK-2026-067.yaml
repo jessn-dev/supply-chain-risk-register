@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-067
+finding_key: "legacy-python-api::Django::CVE-2025-57833"
+title: CVE-2025-57833 in Django@3.2.18
+category: Supply Chain Vulnerability
+repository: legacy-python-api
+cve_id: CVE-2025-57833
+affected_component: Django@3.2.18
+ecosystem: PyPI
+fixed_version: 4.2.24
+cvss_score: 7.5
+epss_probability: 0.2368
+cisa_kev: false
+openssf_score: 6.5
+inherent_risk_score: 38.5
+residual_risk_score: 38.5
+inherent_likelihood: 3
+inherent_impact: 4
+residual_likelihood: 3
+residual_impact: 4
+risk_tier: Medium
+status: Open
+risk_owner: legacy-python-api-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-02-05
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 7.5, EPSS 23.7%, KEV=False)."
