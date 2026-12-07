@@ -135,9 +135,13 @@ def _build_5x5_heatmap(entries: list[RiskRegisterEntry], *, mode: str, title: st
             )
     df_hm = pd.DataFrame(rows)
 
-    base = alt.Chart(df_hm).encode(
-        x=alt.X("impact:O", title="Impact (1=Negligible → 5=Severe)", axis=alt.Axis(labelAngle=0)),
-        y=alt.Y("likelihood:O", sort="descending", title="Likelihood (1=Rare → 5=Almost Certain)"),
+    base = (
+        alt.Chart(df_hm)
+        .encode(
+            x=alt.X("impact:O", title="Impact (1=Negligible → 5=Severe)", axis=alt.Axis(labelAngle=0)),
+            y=alt.Y("likelihood:O", sort=[5, 4, 3, 2, 1], title="Likelihood (1=Rare → 5=Almost Certain)"),
+        )
+        .properties(height=alt.Step(54))
     )
     rects = base.mark_rect(stroke="#0f172a", strokeWidth=2, cornerRadius=6).encode(
         color=alt.Color(
@@ -156,8 +160,8 @@ def _build_5x5_heatmap(entries: list[RiskRegisterEntry], *, mode: str, title: st
             alt.Tooltip("risk_ids:N", title="Risk IDs"),
         ],
     )
-    text = base.mark_text(fontSize=15, fontWeight="bold", color="#f8fafc").encode(text="label:N")
-    return (rects + text).properties(title=title, height=300)
+    text = base.mark_text(fontSize=16, fontWeight="bold", color="#f8fafc").encode(text="label:N")
+    return (rects + text).properties(title=title, height=alt.Step(54))
 
 
 def main() -> None:
