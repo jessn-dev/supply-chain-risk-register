@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-021
+finding_key: "billing-ledger-service::org.springframework:spring-beans::CVE-2022-22965"
+title: "CVE-2022-22965 in org.springframework:spring-beans@5.3.17"
+category: Supply Chain Vulnerability
+repository: billing-ledger-service
+cve_id: CVE-2022-22965
+affected_component: "org.springframework:spring-beans@5.3.17"
+ecosystem: Maven
+fixed_version: 5.2.20.RELEASE
+cvss_score: 9.8
+epss_probability: 0.9964
+cisa_kev: true
+openssf_score: 6.2
+inherent_risk_score: 96.4
+residual_risk_score: 96.4
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 5
+residual_impact: 5
+risk_tier: Critical
+status: Open
+risk_owner: billing-ledger-service-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2026-12-14
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 9.8, EPSS 99.6%, KEV=True)."

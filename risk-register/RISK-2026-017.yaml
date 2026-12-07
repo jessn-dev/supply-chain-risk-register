@@ -1,0 +1,42 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-017
+finding_key: "owasp-juice-shop::pdfkit-legacy-export::OPENSSF-LOW-HEALTH"
+title: Low OpenSSF Scorecard (3.8/10) for upstream pdfkit-legacy-export
+category: Maintainer Health
+repository: owasp-juice-shop
+cve_id: OPENSSF-LOW-HEALTH
+affected_component: pdfkit-legacy-export@1.4.2
+ecosystem: npm
+fixed_version: Evaluate actively maintained alternative or vendor fork
+cvss_score: 0.0
+epss_probability: 0.0
+cisa_kev: false
+openssf_score: 3.8
+inherent_risk_score: 55.8
+residual_risk_score: 55.8
+inherent_likelihood: 3
+inherent_impact: 3
+residual_likelihood: 3
+residual_impact: 3
+risk_tier: Medium
+status: Open
+risk_owner: owasp-juice-shop-maintainers
+detected_date: 2026-12-07
+sla_due_date: 2027-02-05
+last_scanned_date: 2026-12-07
+compensating_controls: []
+business_justification: null
+approved_by: null
+pr_reference: null
+expiration_date: null
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 0.0, EPSS 0.0%, KEV=False)."

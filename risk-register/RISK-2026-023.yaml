@@ -1,0 +1,48 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-023
+finding_key: "billing-ledger-service::org.apache.commons:commons-text::CVE-2022-42889"
+title: "CVE-2022-42889 in org.apache.commons:commons-text@1.9"
+category: Supply Chain Vulnerability
+repository: billing-ledger-service
+cve_id: CVE-2022-42889
+affected_component: "org.apache.commons:commons-text@1.9"
+ecosystem: Maven
+fixed_version: 1.10.0
+cvss_score: 9.8
+epss_probability: 0.9993
+cisa_kev: false
+openssf_score: 8.4
+inherent_risk_score: 69.2
+residual_risk_score: 38.1
+inherent_likelihood: 5
+inherent_impact: 5
+residual_likelihood: 3
+residual_impact: 4
+risk_tier: High
+status: Accepted
+risk_owner: staff-eng-payments
+detected_date: 2026-12-07
+sla_due_date: 2027-01-06
+last_scanned_date: 2026-12-07
+compensating_controls:
+  - StringSubstitutor interpolators disabled in Spring bean config
+  - "WAF rule blocking ${script:/dns:/url:} payloads at API Gateway"
+business_justification: Upgrade to commons-text 1.10+ scheduled for Q1 Java 17 migration sprint; vulnerable interpolator path is not reachable from public endpoints.
+approved_by: VP of Security & GRC Lead (@ciso-approver)
+pr_reference: "PR #42"
+expiration_date: 2027-01-15
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 9.8, EPSS 99.9%, KEV=False)."
+  - date: 2026-12-06
+    actor: "@ciso-approver"
+    action: PR_ACCEPTED
+    note: "Approved temporary 40-day risk acceptance via PR #42 with WAF + disabled interpolators."

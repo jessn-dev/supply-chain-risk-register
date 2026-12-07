@@ -1,0 +1,41 @@
+{
+  "policy_version": "1.0",
+  "deployment_gate": {
+    "max_application_risk_score": 65.0,
+    "block_on_unaccepted_cisa_kev": true,
+    "block_on_critical_open_count": 1,
+    "block_on_restricted_license": true
+  },
+  "risk_register_triggers": {
+    "min_cvss_score": 7.0,
+    "min_epss_probability": 0.25,
+    "always_register_cisa_kev": true,
+    "min_openssf_score_threshold": 4.5,
+    "restricted_licenses": [
+      "GPL-3.0",
+      "GPL-3.0-only",
+      "GPL-3.0-or-later",
+      "AGPL-3.0",
+      "AGPL-3.0-only",
+      "SSPL-1.0"
+    ]
+  },
+  "scoring_weights": {
+    "cvss_weight": 0.40,
+    "epss_weight": 0.30,
+    "kev_bonus_points": 25.0,
+    "openssf_penalty_max": 20.0
+  },
+  "sla_days_by_tier": {
+    "Critical": 7,
+    "High": 30,
+    "Medium": 60,
+    "Low": 90
+  },
+  "risk_tiers": [
+    {"name": "Critical", "min_score": 80.0},
+    {"name": "High", "min_score": 60.0},
+    {"name": "Medium", "min_score": 35.0},
+    {"name": "Low", "min_score": 0.0}
+  ]
+}

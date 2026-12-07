@@ -1,0 +1,48 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-016
+finding_key: "owasp-juice-shop::pdfkit-legacy-export::LICENSE-GPL-3.0-ONLY"
+title: Restricted copyleft license (GPL-3.0-only) in pdfkit-legacy-export@1.4.2
+category: License Compliance
+repository: owasp-juice-shop
+cve_id: LICENSE-GPL-3.0-ONLY
+affected_component: pdfkit-legacy-export@1.4.2
+ecosystem: npm
+fixed_version: Replace with MIT/Apache-2.0 alternative
+cvss_score: 0.0
+epss_probability: 0.0
+cisa_kev: false
+openssf_score: 3.8
+inherent_risk_score: 72.0
+residual_risk_score: 39.6
+inherent_likelihood: 4
+inherent_impact: 4
+residual_likelihood: 2
+residual_impact: 3
+risk_tier: High
+status: Accepted
+risk_owner: legal-oss-governance
+detected_date: 2026-12-07
+sla_due_date: 2027-01-06
+last_scanned_date: 2026-12-07
+compensating_controls:
+  - Internal-only deployment (no external binary distribution)
+  - Scoped replacement ticket ENG-884 queued for MIT PDF renderer
+business_justification: GPL-3.0 export utility is isolated to internal admin reporting until MIT-licensed replacement ships.
+approved_by: Open Source Legal Counsel (@oss-counsel)
+pr_reference: "PR #45"
+expiration_date: 2027-01-20
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 0.0, EPSS 0.0%, KEV=False)."
+  - date: 2026-12-06
+    actor: "@oss-counsel"
+    action: PR_ACCEPTED
+    note: "Temporary internal-use license exception approved via PR #45 through 2027-01-20."

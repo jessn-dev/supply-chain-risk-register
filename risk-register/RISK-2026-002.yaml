@@ -1,0 +1,47 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-002
+finding_key: "owasp-juice-shop::lodash::CVE-2021-23337"
+title: CVE-2021-23337 in lodash@4.17.15
+category: Supply Chain Vulnerability
+repository: owasp-juice-shop
+cve_id: CVE-2021-23337
+affected_component: lodash@4.17.15
+ecosystem: npm
+fixed_version: 4.17.21
+cvss_score: 8.8
+epss_probability: 0.2061
+cisa_kev: false
+openssf_score: 6.4
+inherent_risk_score: 43.1
+residual_risk_score: 23.7
+inherent_likelihood: 3
+inherent_impact: 4
+residual_likelihood: 1
+residual_impact: 4
+risk_tier: Medium
+status: Accepted
+risk_owner: appsec-web-team
+detected_date: 2026-12-07
+sla_due_date: 2027-02-05
+last_scanned_date: 2026-12-07
+compensating_controls:
+  - lodash.template() is never invoked on user-controlled input (verified via Semgrep SAST rule)
+business_justification: Transitive dependency via sequelize@5.21.3; major ORM upgrade tracked in Q1 roadmap.
+approved_by: Principal Security Engineer (@appsec-lead)
+pr_reference: "PR #39"
+expiration_date: 2027-02-01
+audit_log:
+  - date: 2026-12-07
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 8.8, EPSS 20.6%, KEV=False)."
+  - date: 2026-12-06
+    actor: "@appsec-lead"
+    action: PR_ACCEPTED
+    note: "Approved temporary risk acceptance via PR #39; Semgrep confirms unreachable sink."

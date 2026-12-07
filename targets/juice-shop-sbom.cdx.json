@@ -1,0 +1,114 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-06T00:00:00Z",
+    "component": {
+      "bom-ref": "pkg:npm/owasp-juice-shop@14.5.1",
+      "type": "application",
+      "name": "owasp-juice-shop",
+      "version": "14.5.1",
+      "description": "Controlled OWASP Juice Shop benchmark SBOM for supply-chain risk scoring"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:npm/express@4.17.1",
+      "type": "library",
+      "name": "express",
+      "version": "4.17.1",
+      "purl": "pkg:npm/express@4.17.1",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/expressjs/express"}]
+    },
+    {
+      "bom-ref": "pkg:npm/lodash@4.17.15",
+      "type": "library",
+      "name": "lodash",
+      "version": "4.17.15",
+      "purl": "pkg:npm/lodash@4.17.15",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/lodash/lodash"}]
+    },
+    {
+      "bom-ref": "pkg:npm/jsonwebtoken@8.5.1",
+      "type": "library",
+      "name": "jsonwebtoken",
+      "version": "8.5.1",
+      "purl": "pkg:npm/jsonwebtoken@8.5.1",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/auth0/node-jsonwebtoken"}]
+    },
+    {
+      "bom-ref": "pkg:npm/express-jwt@5.3.1",
+      "type": "library",
+      "name": "express-jwt",
+      "version": "5.3.1",
+      "purl": "pkg:npm/express-jwt@5.3.1",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/auth0/express-jwt"}]
+    },
+    {
+      "bom-ref": "pkg:npm/axios@0.21.1",
+      "type": "library",
+      "name": "axios",
+      "version": "0.21.1",
+      "purl": "pkg:npm/axios@0.21.1",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/axios/axios"}]
+    },
+    {
+      "bom-ref": "pkg:npm/sanitize-html@1.27.0",
+      "type": "library",
+      "name": "sanitize-html",
+      "version": "1.27.0",
+      "purl": "pkg:npm/sanitize-html@1.27.0",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/apostrophecms/sanitize-html"}]
+    },
+    {
+      "bom-ref": "pkg:npm/sequelize@5.21.3",
+      "type": "library",
+      "name": "sequelize",
+      "version": "5.21.3",
+      "purl": "pkg:npm/sequelize@5.21.3",
+      "licenses": [{"license": {"id": "MIT"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/sequelize/sequelize"}]
+    },
+    {
+      "bom-ref": "pkg:npm/pdfkit-legacy-export@1.4.2",
+      "type": "library",
+      "name": "pdfkit-legacy-export",
+      "version": "1.4.2",
+      "purl": "pkg:npm/pdfkit-legacy-export@1.4.2",
+      "licenses": [{"license": {"id": "GPL-3.0-only"}}],
+      "externalReferences": [{"type": "vcs", "url": "https://github.com/foliojs/pdfkit"}]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/owasp-juice-shop@14.5.1",
+      "dependsOn": [
+        "pkg:npm/express@4.17.1",
+        "pkg:npm/express-jwt@5.3.1",
+        "pkg:npm/axios@0.21.1",
+        "pkg:npm/sanitize-html@1.27.0",
+        "pkg:npm/sequelize@5.21.3",
+        "pkg:npm/pdfkit-legacy-export@1.4.2"
+      ]
+    },
+    {
+      "ref": "pkg:npm/express-jwt@5.3.1",
+      "dependsOn": ["pkg:npm/jsonwebtoken@8.5.1"]
+    },
+    {
+      "ref": "pkg:npm/sequelize@5.21.3",
+      "dependsOn": ["pkg:npm/lodash@4.17.15"]
+    },
+    {
+      "ref": "pkg:npm/sanitize-html@1.27.0",
+      "dependsOn": ["pkg:npm/lodash@4.17.15"]
+    }
+  ]
+}

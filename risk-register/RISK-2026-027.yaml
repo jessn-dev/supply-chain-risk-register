@@ -1,0 +1,47 @@
+# Managed by Continuous Supply Chain Risk Pipeline (sync_risk_register.py)
+# To accept a risk temporarily, open a Pull Request setting:
+#   status: Accepted
+#   business_justification: "<reason>"
+#   approved_by: "<approver>"
+#   pr_reference: "PR #<num>"
+#   expiration_date: "YYYY-MM-DD"
+risk_id: RISK-2026-027
+finding_key: "owasp-juice-shop::minimist::CVE-2021-44906"
+title: CVE-2021-44906 in minimist@1.2.5
+category: Supply Chain Vulnerability
+repository: owasp-juice-shop
+cve_id: CVE-2021-44906
+affected_component: minimist@1.2.5
+ecosystem: npm
+fixed_version: 1.2.6
+cvss_score: 9.8
+epss_probability: 0.421
+cisa_kev: false
+openssf_score: 5.2
+inherent_risk_score: 57.0
+residual_risk_score: 0.0
+inherent_likelihood: 4
+inherent_impact: 5
+residual_likelihood: 1
+residual_impact: 1
+risk_tier: Medium
+status: Mitigated
+risk_owner: owasp-juice-shop-maintainers
+detected_date: 2026-11-18
+sla_due_date: 2027-01-17
+last_scanned_date: 2026-12-06
+compensating_controls:
+  - "Upgraded minimist to 1.2.8 via Dependabot PR #34"
+business_justification: null
+approved_by: null
+pr_reference: "PR #34"
+expiration_date: null
+audit_log:
+  - date: 2026-11-18
+    actor: ci-risk-pipeline
+    action: CREATED
+    note: "Auto-opened from SBOM scan (CVSS 9.8, EPSS 42.1%)."
+  - date: 2026-11-24
+    actor: ci-risk-pipeline
+    action: AUTO_MITIGATED
+    note: "Finding no longer present in latest SBOM scan (upgraded via PR #34)."

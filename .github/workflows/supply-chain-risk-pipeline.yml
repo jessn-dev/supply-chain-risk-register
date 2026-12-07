@@ -1,0 +1,155 @@
+name: Supply Chain Risk Pipeline (Syft/Grype) & Live Risk Register Pages
+
+on:
+  schedule:
+    # Continuous daily supply-chain monitoring at 06:30 UTC (CISA KEV / EPSS / OpenSSF refresh)
+    - cron: "30 6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "risk-register/**"
+      - "targets/**"
+      - "config/risk_policy.json"
+      - "src/**"
+      - "sync_risk_register.py"
+      - "app.py"
+      - "index.html"
+      - ".github/workflows/supply-chain-risk-pipeline.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "risk-register/**"
+      - "targets/**"
+      - "config/risk_policy.json"
+  workflow_dispatch:
+    inputs:
+      enforce_gate:
+        description: "Fail workflow with exit code 2 when Deployment Policy Gate returns BLOCK"
+        required: false
+        default: "false"
+        type: boolean
+      offline:
+        description: "Use local offline intelligence snapshot instead of live OSV/EPSS/KEV/OpenSSF APIs"
+        required: false
+        default: "false"
+        type: boolean
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "supply-chain-risk-pages"
+  cancel-in-progress: true
+
+jobs:
+  sbom-scan-and-sync:
+    name: Syft SBOM + Grype Scan, Risk Register Sync & Policy Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate CycloneDX SBOM with Anchore Syft
+        uses: anchore/sbom-action@v0
+        with:
+          path: .
+          format: cyclonedx-json
+          output-file: output/repo-syft-sbom.cdx.json
+
+      - name: Scan SBOM for Vulnerabilities with Anchore Grype
+        uses: anchore/scan-action@v4
+        with:
+          sbom: output/repo-syft-sbom.cdx.json
+          fail-build: false
+          output-format: json
+
+      - name: Run unit test suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Enrich SBOMs (OSV.dev + EPSS + CISA KEV + OpenSSF) & Sync Risk Register
+        run: |
+          EXTRA_FLAGS=""
+          if [ "${{ inputs.offline }}" = "true" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --offline"
+          else
+            EXTRA_FLAGS="$EXTRA_FLAGS --fallback-offline --export-offline-snapshot data/offline_intel_snapshot.json"
+          fi
+          if [ "${{ inputs.enforce_gate }}" = "true" ]; then
+            EXTRA_FLAGS="$EXTRA_FLAGS --enforce-policy-gate"
+          fi
+          python3 sync_risk_register.py \
+            --sbom targets/juice-shop-sbom.cdx.json \
+            --sbom targets/log4j-service-sbom.cdx.json \
+            --output-dir output \
+            $EXTRA_FLAGS
+
+      - name: Publish Risk Register & Policy Gate Summary to Job Summary
+        if: always()
+        run: |
+          if [ -f output/risk_register_summary.md ]; then
+            cat output/risk_register_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload SBOM, Risk Register Dashboard & Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supply-chain-risk-register-artifacts
+          path: |
+            output/
+            risk-register/
+          retention-days: 30
+
+      - name: Stage Stlite Streamlit Explorer + Static HTML Risk Register for GitHub Pages
+        if: github.event_name != 'pull_request'
+        run: |
+          rm -rf site
+          mkdir -p site/src site/config site/data site/targets site/risk-register
+
+          # 1. Interactive Streamlit Explorer (Stlite WebAssembly) at /
+          cp index.html site/index.html
+          cp app.py site/app.py
+          cp src/*.py site/src/
+          cp config/risk_policy.json site/config/risk_policy.json
+          cp data/offline_intel_snapshot.json site/data/offline_intel_snapshot.json
+          cp targets/*.cdx.json site/targets/
+          cp risk-register/*.yaml site/risk-register/
+          cp risk-register/manifest.json site/risk-register/manifest.json
+
+          # 2. Auto-generated Executive Static HTML Risk Register at /report.html
+          cp output/risk_register_dashboard.html site/report.html
+          cp output/risk_register_summary.md site/risk_register_summary.md
+          cp output/scan_snapshot.json site/scan_snapshot.json
+
+          # Prevent Jekyll from stripping underscore files (e.g., src/__init__.py)
+          touch site/.nojekyll
+
+      - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy-pages:
+    name: Deploy Live Risk Register to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: sbom-scan-and-sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
